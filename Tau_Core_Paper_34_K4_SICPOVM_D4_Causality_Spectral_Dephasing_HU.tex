@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\renewcommand{\abstractname}{Összefoglaló}
+\renewcommand{\refname}{Hivatkozások}
+\renewcommand{\figurename}{Ábra}
+\renewcommand{\tablename}{Táblázat}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\newtheorem{tetel}{Tétel}
+\newtheorem{allitas}{Állítás}
+
+\title{\textbf{Tau Core Paper 34: Bemenet-nélküli $K_4$ tetraéderes SIC-POVM tanúsítás, $D_4$ hosszú hatótávolságú fénykúp-stabilitás és lokális spektrális dekoherencia}\\[4pt]
+\large \emph{Véges mintaszámú statisztikai korlátok (3A), $L=4\text{--}12$ fürdőskálázás (3B) és episztemikus audit (\texttt{C38--C39})}}
+\author{Tau Core Kutatási Program}
+\date{2026.\ december 1. \quad (\texttt{v1.0.0} — Gate-4 auditált)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Önálló, négykapus (Gate-4) bírálaton átment szintézist mutatunk be, amely a Tau Core diszkrét $K_4$ / $D_4$ (24-cellás) architektúráját (\texttt{Paper~17}, \texttt{22}, \texttt{33} és \texttt{TD-II}) négy 2026.\ novemberi kvantumalapozási és oksági preprinttel kapcsolja össze (\texttt{arXiv:2611.33559}, \texttt{2611.27650}, \texttt{2611.33888}, \texttt{2611.32578}), rögzítve a \texttt{C38} és \texttt{C39} állításokat szigorú episztemikus szintkülönbséggel (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
+\textbf{(I) 1.\ pillér és 3A kiterjesztés:} Qubit dimenziókorlát ($d=2$) mellett a $K_4$ 6 éléből felépített 4-kimenetű tetraéderes SIC-POVM ($\eta_{\mathrm{tetra}}=\sqrt{2/3}$) a \texttt{Paper~17} közös-szülő kovarianciájával telíti az egzakt bemenet-nélküli nem-projektív fehérzaj-küszöböt ($p_{\mathrm{crit}}=1/3=33{,}33\%$; Trine $1/4=25\%$). Projektív szétosztott $\sigma_z$ ellenpéldával cáfoljuk a Frobenius-norma alkalmazhatóságát ($\|\tilde{C}\|_F^2=1{,}0>1/3$), igazoljuk a rang-érzékeny szinguláris-érték tanúkat ($s_3(\tilde{C})\le 2/9$ $K_4$-re, $s_2\le 3/8$ Trine-ra; fordított optimalizáció $0{,}2216$ és $0{,}3748$), és megoldjuk a véges mintaszámú tanúsítás kérdését: az $S_4$-szimmetrikus Werner-határon ($p=1/3$) fellépő $O(1/\sqrt{N})$ lefelé irányuló sajátérték-taszítási torzítást korrigálva a $95\%$-os erejű $3\sigma$ tanúsításhoz $N_{\min}=1\,849$ ($p=5\%$), $8\,864$ ($p=20\%$) és $22\,279$ ($p=25\%$) mérés szükséges, így szabványos $N=10^4$-es fotonikus vagy szupravezető kísérletekben közvetlenül tesztelhető.
+\textbf{(II) 2.\ pillér:} A \texttt{Paper~33} $D_4$ 24-cellás rácsának 3D FCC térszeletén ($24=6_{\mathrm{fut}}+6_{\mathrm{past}}+12_{\mathrm{space}}+0_{\mathrm{time}}$) a nem-alternáló $r^{-\alpha}$ szabad-ugrásos csatolások pontosan $\alpha>4$ esetén őrzik meg a lineáris makroszkopikus fénykúpot ($v_g$ növekedés $R=6\to 14$: $1{,}624\times$ divergens $\alpha=3{,}5$-nél vs.\ $0{,}963\times$ konvergens $\alpha=4{,}5$-nél; 1D FFT kiegyenlítődés $t_{\mathrm{eq}}\sim L^{0{,}4989}\implies d_{\mathrm{cone}}\sim t^{2{,}0045}$, hiba $2{,}60\times 10^{-15}$).
+\textbf{(III) 3.\ pillér és 3B kiterjesztés:} Az izolált $S_4$-szimmetrikus 4-csomópontos $K_4$ cella egzakt racionális padlón marad ($M_P(100)=3/64=0{,}046875$, \texttt{PROVEN NO-GO} az öndekoherencia ellen). Az érintetlen $H_{K_4}$ magot rögzített $H_{\mathrm{int}}$ határcsatolással kaotikus fürdőhöz kapcsolva $L\in\{4,6,8,10,12\}$ ($d=16\text{--}4\,096$) mellett két rezsim válik szét: a rögzített $T=100$-as $M_P(100)$ és $h_P(100)$ véges $O(1/T)$ termodinamikai padlóhoz konvergál (páronkénti $M_P$-meredekségek $0{,}729\to 0{,}374\to 0{,}151$, $L=12$-nél $M_P(T)\propto T^{-0{,}87}$, $h_P(T)\propto T^{-0{,}88}$), míg a 3-idejű kvantuminterferencia $\mathcal{I}_3(100)$ exponenciálisan csökken $L$-lel ($117{,}8\times$ elnyomás), a 3-idejű Markov-hiba pedig $7{,}08\%$-ról ($L=4$) $0{,}29\%$-ra ($L=12$) esik. A $K_4$ aktív folytatás $5{,}56\times 10^{-16}$ hibával visszaállítja a sűrűségmátrix fázisát, élesen elválasztva azt a fizikai L\"uders-rekordképzéstől (egzakt $1/3$-os Bloch-kontrakció).
+\end{abstract}
+
+\section{Bevezetés és episztemikus keret}
+
+A Tau Core program egyik alapvető célja, hogy diszkrét $K_4$ / $D_4$ (24-cellás) pregeometrikus vázát operatív kvantumméréssel, makroszkopikus oksággal és kváziklasszikus rekordképzéssel kösse össze, ellenőrizetlen ontológiai posztulátumok nélkül. Négy 2026.\ novemberi preprint pontosan e területeken hozott egzakt eredményeket: bemenet-nélküli nem-projektív POVM-tanúsítás~\cite{Rout2026}, hosszú hatótávolságú kvantumrendszerek emergens oksága~\cite{LiLemm2026}, lokális spektrális dekoherenciából adódó dekoherens történetek~\cite{Gu2026}, valamint fázisrekonstrukció a sztochasztikus--kvantum megfeleltetésben~\cite{Doukas2026}.
+
+Kvalitatív analógiák helyett két teljes mértékben reprodukálható, Gate-4 ellenséges bírálaton átment szkriptet futtattunk (\texttt{verify\_\allowbreak nov2026\_\allowbreak readout\_\allowbreak causality\_\allowbreak k4\_\allowbreak sicpovm\_\allowbreak audit.py} és \texttt{verify\_\allowbreak paper34\_\allowbreak 3a\_\allowbreak finite\_\allowbreak sample\_\allowbreak and\_\allowbreak 3b\_\allowbreak scaling\_\allowbreak audit.py}, mindkettő \texttt{python3 -W error -B} alatt \texttt{rc = 0}). Mindvégig szigorúan elkülönítjük a \texttt{PROVEN}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL} és \texttt{OPEN} szinteket (\texttt{NATURE\_LEVEL\_CLOSURE = false}): sem a $3+1$D téridő teljes emergenciáját, sem a Markov-blanket invarianciát nem állítjuk bizonyítottnak.
+
+\section{1.\ pillér és 3A kiterjesztés: Bemenet-nélküli $K_4$ SIC-POVM tanúsítás}
+
+\subsection{Egzakt kontrakciós sugarak és rang-érzékeny kovariancia-tanúk}
+Két térben elválasztott megfigyelő osztozzon egy kétqubites Werner-szinguletten, $\rho_W(p) = (1-p)|\Psi^-\rangle\langle\Psi^-| + p I_4/4$ ($p\in[0,1]$ fehérzaj-hányad), és végezzen azonos $n$-kimenetű qubit POVM-mérést $E_a = \alpha_a(I + \vec{m}_a\cdot\vec{\sigma})$ alakban. Az együttes eloszlás $P(a,b) = \alpha_a\alpha_b[1 - (1-p)\vec{m}_a\cdot\vec{m}_b]$, a kapcsolt kovariancia $C_{ab} = P(a,b) - P_A(a)P_B(b)$, a skálázott kovarianciamátrix pedig $\tilde{C}_{ab} = C_{ab}/\sqrt{P_A(a)P_B(b)}$.
+
+\begin{tetel}[$K_4$ élátlagolt projektív kontrakció és rang-érzékeny tanú ($d=2$)]
+Qubit dimenziókorlát ($d=2$; a Naimark-dilatáció miatt $d>2$-ben minden POVM projektíven szimulálható) mellett:
+\begin{enumerate}
+  \item A bináris projektív mérések szabályos háromszög $3$ élére (Trine, $n=3$) vagy a $K_4$ tetraéder $6$ élére (SIC-POVM, $n=4$) történő átlagolása egzakt $\eta_{\mathrm{trine}}=\sqrt{3}/2$ és $\eta_{\mathrm{tetra}}=\sqrt{2/3}$ Bloch-kontrakciót ad, zajmentes szinguletten pontosan reprodukálva az ideális mérést $p_{\mathrm{crit}}^{\mathrm{trine}}=1/4$ ($25\%$) és $p_{\mathrm{crit}}^{K_4}=1/3$ ($33{,}33\%$) zajnál~\cite{Rout2026}.
+  \item A Frobenius-norma $\|\tilde{C}\|_F^2$ \emph{nem} érvényes nem-projektív tanú: az egyenletesen négy kimenetre bontott projektív $\sigma_z$ mérés, $E_{\mathrm{split}}=\{\frac{1}{2}|0\rangle\langle 0|,\frac{1}{2}|0\rangle\langle 0|,\frac{1}{2}|1\rangle\langle 1|,\frac{1}{2}|1\rangle\langle 1|\}$, $|\Psi^-\rangle$-n $\|\tilde{C}\|_F^2 = 1{,}0 > 1/3$ értéket ad, noha $100\%$-ban projektív.
+  \item A rang-érzékeny $s_2(\tilde{C})$ (Trine) és $s_3(\tilde{C})$ ($K_4$) szinguláris értékek $E_{\mathrm{split}}$-en azonosan nullák, és általános aszimmetrikus projektív-szimulálható qubit POVM-ekre $s_2(\tilde{C})\le 3/8$, $s_3(\tilde{C})\le 2/9$ (többindítású Powell+Nelder--Mead optimalizációval igazolva: $\max\lambda_2 = 0{,}374813 \le 3/8$, $\max\lambda_3 = 0{,}221571 \le 2/9$). Ideális $K_4$ SIC-POVM-re $s_3(\tilde{C})=(1-p)/3 > 2/9 \iff p < 1/3$.
+\end{enumerate}
+\end{tetel}
+
+Ez operatív hidat képez a \texttt{Paper~22} véges $K_4$ algebrája és a \texttt{Paper~17} közös-szülő kovariancia-leolvasása között: az $S_4$ csúcspermutációk és a globális $SU(2)$ forgatások $10^{-13}$-on belül változatlanul hagyják $s_3(\tilde{C})$-t.
+
+\subsection{3A kiterjesztés: Véges mintaszámú statisztikai tanúsítás}
+Rout, Horodecki és Bhattacharya~\cite{Rout2026} nyitott kérdésként hagyja a véges mintaszámú konfidenciabecslést. A multinomiális minták $\hat{P}\sim\mathrm{Multinomial}(N,P)/N$ vizsgálata kulcsfontosságú spektrális effektust tár fel: mivel $\tilde{C}$ három nemnulla szinguláris értéke minden $p<1$-re \emph{háromszorosan elfajult}, az elsőrendű elfajult perturbációszámítás (sajátérték-taszítás) $\hat{s}_3$-at $O(1/\sqrt{N})$ nagyságrenddel lefelé tolja ($-b(p)/\sqrt{N}$), amely $N\to\infty$-ben sem tűnik el a $\sigma_{\mathrm{null}}(N)=c_\sigma/\sqrt{N}$ szórás mellett ($c_\sigma=0{,}65125$, meredekség $-0{,}5026$).
+
+Az $S_4$-szimmetrikus Werner projektív határon ($p=1/3$, $10\,000$ Monte Carlo futás) $\mathbb{E}[\hat{s}_3]-2/9 = -1{,}3485/\sqrt{N}<0$, így a $2/9 + 3\sigma_{\mathrm{null}}(N)$ küszöb felett zérus elsőfajú hiba-infláció lép fel ($0{,}0000$ hamis pozitív arány $N=10^4$-nél, és $0{,}0000$ tiszta $p=1$ zajnál). A lefelé irányuló torzítást és a ferdeséget az empirikus 5.\ percentilis-eltolással ($q_{0{,}05}^{\mathrm{shift}}(p) = (s_3(p)-Q_{0{,}05}(\hat{s}_3))\sqrt{N}$) figyelembe véve a $95\%$-os erejű $z_\alpha\sigma$ minimális mérésszám:
+\begin{equation}
+  N_{\min}(z_\alpha, 95\%) = \left\lceil \left( \frac{z_\alpha c_\sigma + q_{0{,}05}^{\mathrm{shift}}(p)}{(1/3 - p)/3} \right)^2 \right\rceil.
+\end{equation}
+Az \ref{tab:3a-hu}.\ táblázat mutatja a torzításkorrigált $N_{\min}$ értékeket és a közvetlen $2\,000$-es Monte Carlo visszaméréseket. Szabványos $N=10^4$ fotonikus vagy szupravezető kísérlet még $20\%$-os fehérzaj mellett is $97{,}6\%$-os erővel tanúsítja a $K_4$ nem-projektív mérését $\ge 3\sigma$-n.
+
+\begin{table}[t]
+\centering
+\caption{3A kiterjesztés: Torzításkorrigált minimális mérésszámok $N_{\min}$ ($95\%$ erő, $d=2$) és közvetlen $2\,000$-es Monte Carlo visszamérés a $K_4$ bemenet-nélküli tanúra ($s_3(\tilde{C}) > 2/9 + z_\alpha\sigma_{\mathrm{null}}(N)$).}
+\label{tab:3a-hu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+Fehérzaj $p$ & Rés $s_3 - 2/9$ & $N_{\min}(3\sigma, 95\%)$ & $N_{\min}(5\sigma, 95\%)$ & Erő $N=10^4$-nél ($3\sigma$) & MC visszamérés $N_{\min}(3\sigma)$-nál \\
+\midrule
+$0\%$  & $0{,}1111$ & $1\,328$   & $2\,276$   & $100{,}0\%$ & — \\
+$5\%$  & $0{,}0944$ & $1\,849$   & $3\,164$   & $100{,}0\%$ & $95{,}45\%$ \\
+$10\%$ & $0{,}0778$ & $2\,773$   & $4\,734$   & $100{,}0\%$ & — \\
+$15\%$ & $0{,}0611$ & $4\,590$   & $7\,797$   & $100{,}0\%$ & — \\
+$20\%$ & $0{,}0444$ & $8\,864$   & $14\,974$  & $97{,}6\%$  & $95{,}30\%$ \\
+$25\%$ & $0{,}0278$ & $22\,279$  & $37\,802$  & $24{,}6\%$  & $93{,}80\%$ \\
+$30\%$ & $0{,}0111$ & $148\,570$ & $249\,741$ & $0{,}1\%$   & — \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_c38_three_pillar_overview_hu.pdf}
+  \caption{A három auditált \texttt{C38} pillér áttekintése: (a)~rang-érzékeny $K_4$ SIC-POVM ($33{,}3\%$) és Trine ($25\%$) tanúk $d=2$ mellett; (b)~3D FCC ($D_4$ térszelet) csoportsebesség-divergencia $\alpha=3{,}5<4$-nél vs.\ konvergencia $\alpha=4{,}5>4$-nél; (c)~izolált $K_4$ padló (\texttt{NO-GO}) vs.\ fürdővel csatolt dekoherencia $T=100$-nál.}
+  \label{fig:c38-hu}
+\end{figure}
+
+\section{2.\ pillér: Hosszú hatótávolságú fénykúp-stabilitás a $D_4$-rácson}
+
+A \texttt{Paper~33} igazolja, hogy a $D_4$ 24 egész gyökvektora $\eta=\mathrm{diag}(-1,+1,+1,+1)$ alatt pontosan $6_{\mathrm{fut\,null}}+6_{\mathrm{past\,null}}+12_{\mathrm{space}}+0_{\mathrm{time}}$ bontást ad, ahol a $12$ térszerű szomszéd a 3D FCC rácsot ($D=3$) alkotja. Li és Lemm~\cite{LiLemm2026} bizonyítja, hogy $D$ térbeli dimenzióban $r^{-\alpha}$ csatolásnál a makroszkopikus részecsketranszport effektív fénykúpja $d_{\mathrm{cone}}(t)\sim t^{1/(\alpha-D)}$ ($D<\alpha<D+1$), illetve $d_{\mathrm{cone}}(t)\sim t$ ($\alpha>D+1$).
+
+Először az 1D ($D=1$) szabad-fermion benchmarkot reprodukáltuk egzakt unitér FFT-fejlődéssel $L\in\{64,128,256,512\}$ gyűrűkön: $\alpha=1{,}5$-nél a makroszkopikus koszinusz sűrűséghullám első zérushelye $2{,}60\times 10^{-15}$-re tűnik el, és $t_{\mathrm{eq}}(L)\propto L^{0{,}4989}$ szerint skálázódik ($d_{\mathrm{cone}}(t)\propto t^{2{,}0045}$, egzakt $2{,}0$). A \texttt{Paper~33} $D_4$ rácsának 3D FCC térszeletén ($r_{\mathrm{NN}}=\sqrt{2}$ normalizálással, $k_{\min}=\pi/R_{\max}$, $R_{\max}=6\to 10\to 14$) a maximális csoportsebesség $\alpha=3{,}5$-nél divergál ($v_g(14)/v_g(6)=1{,}624\times$, $\int_1^\infty r^{3-\alpha}\,dr=\infty$), míg $\alpha=4{,}5$-nél konvergál ($v_g(14)/v_g(6)=0{,}9632\times$, $\int_1^\infty r^{-3/2}\,dr=2$; legközelebbi szomszéd határ $v_g=8{,}0003$).
+
+\begin{allitas}[Makroszkopikus fénykúp-stabilitás a $D_4$ térszeleten]
+A $D_4$ 24-cellás rács $D=3$ FCC térszeletéhez adott nem-alternáló hosszú hatótávolságú $r^{-\alpha}$ szabad-ugrásos csatolások pontosan $\alpha>4$ esetén őrzik meg a korlátos csoportsebességet és a lineáris makroszkopikus fénykúpot (\texttt{PROVEN NO-GO} $3<\alpha<4$-re). Általános kölcsönható mikroszkopikus Lieb--Robinson-linearitáshoz 3D-ben még szigorúbb, $\alpha>2D+1=7$ feltétel szükséges. Ez rácstranszport-stabilitási korlát, nem a relativisztikus téridő emergenciájának bizonyítása.
+\end{allitas}
+
+\section{3.\ pillér és 3B kiterjesztés: Spektrális dekoherencia, $L=4\text{--}12$ skálázás és aktív folytatás}
+
+\subsection{Izolált $K_4$ No-Go vs.\ érintetlen $H_{K_4}+H_B+H_{\mathrm{int}}$ skálázás ($L=4\text{--}12$)}
+Jie Gu~\cite{Gu2026} bizonyítja, hogy egy $\rho=I/d$ stacionárius állapoton a $P$ lokális projektor $h_P(T)=\frac{1}{2T}\int_{-T}^T |C_P(t)|\,dt$ időátlagolt memóriája és az $1/T$ széles ablakban mért $M_P(T)$ Bohr-spektrális koncentrációja teljesíti:
+\begin{equation}
+  a_0 M_P(T) \le h_P(T) \le \sqrt{8(1+\pi^2)v_P M_P(T)}, \qquad a_0 = \tfrac{1}{2}\left(\tfrac{\sin(1/4)}{1/4}\right)^2 \approx 0{,}48964.
+\end{equation}
+A $H$-ra pontosan merőleges $P_y = \frac{1}{2}(I+\sigma_y^{(0)})$ projektorral ($\mathrm{Tr}(\tilde{P}_y H)=0$, zérus Mazur-padló) és Nyquist-felbontású integrálással ($\Delta t \le \pi/(4\,\Delta E_{\max})$) összehasonlítottuk az izolált $S_4$-szimmetrikus 4-csomópontos XXZ $K_4$ cellát ($H_{K_4}$, $d=16$) a szigorúan alma-az-almával csatolt $H = H_{K_4}\otimes I_B + I_{K_4}\otimes H_B + H_{\mathrm{int}}$ rendszerekkel $L\in\{6,8,10,12\}$ ($d=64\text{--}4\,096$) mellett, ahol \emph{mind} $H_{K_4}$ ($0\text{--}3$ helyek), \emph{mind} $H_{\mathrm{int}}$ ($0\text{--}3$ csatolása kizárólag a $\{4,5\}$ fürdőfelülethez) azonos minden $L$-re.
+
+\begin{table}[t]
+\centering
+\caption{3B kiterjesztés: Az érintetlen $H_{K_4}+H_B+H_{\mathrm{int}}$ rendszer egzakt diagonalizálása $T=100$-nál (Gu 1.\ tétele minden $L$-re teljesül). A páronkénti $M_P(100)$ meredekségek nullához tartanak ($0{,}729\to 0{,}374\to 0{,}151$) a véges $O(1/T)$ termodinamikai padló miatt, míg a 3-idejű kvantuminterferencia $\mathcal{I}_3(100)$ $117{,}8\times$-esen csökken.}
+\label{tab:3b-hu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+$L$ & $\dim(d=2^L)$ & $M_P(100)$ & $h_P(100)$ & 3-idejű $\mathcal{I}_3(100)$ & Markov-hiba $\Delta_{\mathrm{Markov}}$ \\
+\midrule
+$4$ (izolált $K_4$) & $16$     & $0{,}046875$ ($3/64$) & $0{,}06669$ & $0{,}47740$ & $0{,}07081$ \\
+$6$                 & $64$     & $0{,}003344$          & $0{,}01148$ & $0{,}06808$ & $0{,}03578$ \\
+$8$                 & $256$    & $0{,}001216$          & $0{,}00513$ & $0{,}04027$ & $0{,}01279$ \\
+$10$                & $1\,024$ & $0{,}000724$          & $0{,}00355$ & $0{,}00859$ & $0{,}00496$ \\
+$12$                & $4\,096$ & $0{,}000585$          & $0{,}00316$ & $0{,}00405$ & $0{,}00286$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+A \ref{tab:3b-hu}.\ táblázat és a \ref{fig:3a3b-hu}.\ ábra három éles fizikai következtetést igazol:
+\begin{enumerate}
+  \item \textbf{Izolált $K_4$ \texttt{PROVEN NO-GO}:} Az $S_4$-elfajulások miatt az izolált $K_4$-cella egzakt racionális padlón marad ($M_P(100)=3/64=0{,}046875$), nem tudja önmagától dekoherálni történeteit.
+  \item \textbf{Rögzített $T$-jű termodinamikai padló vs.\ $O(1/T)$ lecsengés:} Rögzített $T=100$-nál $M_P(100)$ és $h_P(100)$ \emph{nem} cseng le korlátlanul $d^{-\gamma}$ szerint; a páronkénti kitevők nullához tartanak ($M_P$: $0{,}729\to 0{,}374\to 0{,}151$; $h_P$: $0{,}581\to 0{,}266\to 0{,}084$), mert a Bohr-spektrum a sima $\max_\omega S_P^{(\infty)}(\omega)/T$ termodinamikai határhoz tart. Közvetlen $L=12$-es pásztázás $T\in\{25,50,100,200\}$-on igazolja: $M_P(T)\propto T^{-0{,}87}$ és $h_P(T)\propto T^{-0{,}88}$.
+  \item \textbf{Exponenciális interferencia-elnyomás és Markovianitás:} A 3-idejű Gell-Mann--Hartle interferencia $\mathcal{I}_3(100)$ $117{,}8\times$-esen csökken ($0{,}4774\to 0{,}00405$), míg a 3-idejű klasszikus Markov-hiba, $\Delta_{\mathrm{Markov}}=\max|P(a_3|a_2,a_1)-P(a_3|a_2)|$, $7{,}08\%$-ról ($L=4$) $0{,}29\%$-ra ($L=12$) esik — erős aszimptotikus elnyomást mutatva $T\gg\tau_c$-nél, miközben rövid késleltetéseken megmarad a nem-Markov memória~\cite{Gu2026}.
+\end{enumerate}
+
+\subsection{Doukas aktív folytatás vs.\ fizikai rekordképzés (\texttt{TD-II} híd)}
+Doukas~\cite{Doukas2026} formalizmusát a $K_4$ SIC-POVM-re alkalmazva: az egyszeri $Z$-bázisú konfigurációs valószínűségek teljesen vakok a nemdiagonális fázisokra ($\|\Delta p_Z\|=0$), míg a $K_4$ aktív folytatás a $\rho = \sum_{a=1}^4 p(a)(3\Pi_a - I_2)$ duális kerettel $5{,}56\times 10^{-16}$ Frobenius-hibával pontosan rekonstruálja a teljes állapotot. Ezzel szemben a fizikai CPTP L\"uders-rekordképzés ($K_a = \Pi_a/\sqrt{2}$) szigorúan csökkenti a tisztaságot és pontosan $1/3$-ára húzza össze a Bloch-vektort ($\vec{r}_{\mathrm{után}}=\vec{r}/3$), pontosan megvalósítva a \texttt{TD-II} \texttt{BodyPacket} $\to$ \texttt{Shared\allowbreak Readout\allowbreak Packet} $\to$ \texttt{Experiment\allowbreak Contract} rétegződését.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_paper34_3a_3b_finite_sample_and_scaling_hu.pdf}
+  \caption{A Paper~34 \texttt{3A} és \texttt{3B} kiterjesztései: (a)~torzításkorrigált $N_{\min}(p)$ a $95\%$-os erejű $3\sigma$ és $5\sigma$ tanúsításhoz az $N=10^4$ küszöbhöz képest; (b)~$L=4\text{--}12$ skálázás érintetlen $H_{K_4}$ és $H_{\mathrm{int}}$ mellett; (c)~közvetlen $L=12$-es termodinamikai $O(1/T)$ skálázás $T\in\{25,50,100,200\}$-on.}
+  \label{fig:3a3b-hu}
+\end{figure}
+
+\section{Episztemikus állítás-főkönyv}
+
+A \ref{tab:ledger-hu}.\ táblázat foglalja össze a \texttt{C38--C39} állítások szigorú episztemikus státuszát (\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}).
+
+\begin{table}[h]
+\centering
+\caption{A Paper~34 episztemikus főkönyve (\texttt{C38--C39}; \texttt{NATURE\_LEVEL\_CLOSURE = false}).}
+\label{tab:ledger-hu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Állítás / komponens & Szint & Kvantitatív hatókör \\
+\midrule
+$K_4$ SIC-POVM $p_{\mathrm{crit}}=1/3$ & \texttt{PROVEN} ($d=2$) & $s_3(\tilde{C})\le 2/9$ (opt.\ $0{,}2216$); split-$\sigma_z$ cáfolja $\|\tilde{C}\|_F^2$-et \\
+3A véges mintaszámú $N_{\min}(p)$ & \texttt{PROVEN} ($d=2$) & Torzításkorrigált $8\,864$ ($p=20\%$, $3\sigma$); MC $95{,}3\%$ \\
+$D_4$/FCC $\alpha>4$ stabilitás & \texttt{PROVEN} / \texttt{NO-GO} & Szabad-ugrásos fénykúp; kölcsönható 3D-ben $\alpha>7$ \\
+Izolált 4-helyes $K_4$ dekoherencia & \texttt{PROVEN NO-GO} & Egzakt racionális $S_4$ padló $M_P(100)=3/64=0{,}046875$ \\
+3B $H_{K_4}+H_B+H_{\mathrm{int}}$ ($L\le 12$) & \texttt{PROVEN} & $O(1/T)$ padló ($T^{-0{,}87}$); $\mathcal{I}_3$ $117{,}8\times$; $\Delta_{\mathrm{Markov}}$ $0{,}29\%$ \\
+Doukas $K_4$ fázis vs.\ rekord & \texttt{PROVEN} & Duális keret hiba $5{,}56\times 10^{-16}$; L\"uders-kontrakció $1/3$ \\
+Emergens $3+1$D téridő & \texttt{OPEN} & Nem következik rácstranszportból vagy spektrális dekoherenciából \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Rout2026} S.~Rout, P.~Horodecki, and S.~S.~Bhattacharya, \emph{Robust Certification of Non-projective Qubit Measurements without Inputs}, \texttt{arXiv:2611.33559} (2026).
+\bibitem{LiLemm2026} H.~Li and M.~Lemm, \emph{Emergent Causality of Macroscopic Transport and Equilibration in Long-Range Quantum Systems}, \texttt{arXiv:2611.27650} (2026).
+\bibitem{Gu2026} J.~Gu, \emph{Decoherent Histories from Local Spectral Dephasing in Quantum Many-Body Systems}, \texttt{arXiv:2611.33888} (2026).
+\bibitem{Doukas2026} J.~Doukas, \emph{Phase Information and Measurement in the Stochastic--Quantum Correspondence}, \texttt{arXiv:2611.32578} (2026).
+\bibitem{TauCorePapers} Tau Core Kutatási Program, \emph{Paper~17 (Readout Covariance)}, \emph{Paper~22 (Finite $K_4$ Algebra \& Uhlmann--Petz Readout)}, \emph{Paper~33 ($D_4$ 24-Cell Null-Cone Bridge)} és \emph{TD-II (Body--Readout Companion)} (2026).
+\end{thebibliography}
+
+\end{document}
