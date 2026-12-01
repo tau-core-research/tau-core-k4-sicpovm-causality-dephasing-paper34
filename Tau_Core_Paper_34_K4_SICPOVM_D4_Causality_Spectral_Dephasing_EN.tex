@@ -22,66 +22,83 @@
 
 \title{\textbf{Tau Core Paper 34: Input-Free $K_4$ Tetrahedral SIC-POVM Certification, $D_4$ Long-Range Light-Cone Stability, and Local Spectral Dephasing}\\[4pt]
 \large \emph{Finite-Sample Statistical Bounds (3A), $L=4\text{--}12$ Bath Scaling (3B), and Epistemic Audit (\texttt{C38--C39})}}
-\author{Tau Core Research Program}
-\date{1 December 2026 \quad (\texttt{v1.0.0} — Gate-4 Audited)}
+\author{J\'ozsef Olcs\'ak\\
+\small Independent Researcher \quad (\texttt{ORCID: 0009-0003-7311-6522})}
+\date{1 December 2026 \quad (\texttt{v1.1.0} — Gate-4 \& Manuscript Referee Audited)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a self-contained, four-gate audited synthesis connecting the discrete $K_4$ / $D_4$ (24-cell) architecture of the Tau Core program (Papers~17, 22, 33, and \texttt{TD-II}) to four November 2026 quantum-foundations and causality preprints (\texttt{arXiv:2611.33559}, \texttt{2611.27650}, \texttt{2611.33888}, and \texttt{2611.32578}), establishing Claims~\texttt{C38} and \texttt{C39} under strict epistemic tier separation (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
-\textbf{(I) Pillar 1 \& Extension 3A:} Under the qubit dimension bound ($d=2$), the 4-outcome $K_4$ tetrahedral SIC-POVM (built via the $6$ edges of $K_4$, contraction radius $\eta_{\mathrm{tetra}}=\sqrt{2/3}$) paired with Paper~17 shared-parent covariance saturates the exact input-free non-projectivity white-noise threshold $p_{\mathrm{crit}}=1/3$ ($33.33\%$; Trine $1/4=25\%$). We exhibit an explicit split-$\sigma_z$ projective counterexample falsifying the Frobenius norm ($\|\tilde{C}\|_F^2=1.0>1/3$), establish rank-sensitive singular-value witnesses ($s_3(\tilde{C})\le 2/9$ for $K_4$, $s_2\le 3/8$ for Trine; multi-start converse optimization $0.2216$ and $0.3748$), and solve the finite-sample certification problem: accounting for the $O(1/\sqrt{N})$ downward eigenvalue-repulsion bias at the 3-fold degenerate $S_4$-symmetric Werner boundary $p=1/3$, verified $95\%$-power $3\sigma$ certification requires $N_{\min}=1{,}849$ ($p=5\%$), $8{,}864$ ($p=20\%$), and $22{,}279$ ($p=25\%$) shots—directly accessible in standard $N=10^4$ photonic or superconducting runs.
-\textbf{(II) Pillar 2:} On the 3D FCC spatial slice of Paper~33's $D_4$ 24-cell lattice ($24=6_{\mathrm{fut}}+6_{\mathrm{past}}+12_{\mathrm{space}}+0_{\mathrm{time}}$), non-alternating $r^{-\alpha}$ free-hopping couplings preserve a linear macroscopic light cone $d_{\mathrm{cone}}(t)\sim t$ if and only if $\alpha>4$ ($v_g$ growth $R=6\to 14$: $1.624\times$ divergent at $\alpha=3.5$ vs.\ $0.963\times$ convergent at $\alpha=4.5$; 1D FFT macroscopic equilibration $t_{\mathrm{eq}}\sim L^{0.4989}\implies d_{\mathrm{cone}}\sim t^{2.0045}$, residual $2.60\times 10^{-15}$).
-\textbf{(III) Pillar 3 \& Extension 3B:} An isolated $S_4$-symmetric 4-site $K_4$ spin cell retains an exact rational spectral floor $M_P(100)=3/64=0.046875$ (\texttt{PROVEN NO-GO} against self-decoherence). Coupling the unaltered $H_{K_4}$ core to a chaotic bath via fixed boundary interaction $H_{\mathrm{int}}$ across $L\in\{4,6,8,10,12\}$ ($d=16\text{--}4{,}096$) reveals two distinct regimes: fixed-$T$ quantities $M_P(100)$ and $h_P(100)$ converge toward a finite $O(1/T)$ thermodynamic floor (pairwise $M_P$ slopes $0.729\to 0.374\to 0.151$, verified at $L=12$ as $M_P(T)\propto T^{-0.87}$, $h_P(T)\propto T^{-0.88}$), whereas late-time 3-time quantum interference $\mathcal{I}_3(100)$ decays exponentially with $L$ ($117.8\times$ suppression) and the 3-time Markov defect drops from $7.08\%$ ($L=4$) to $0.29\%$ ($L=12$). Finally, $K_4$ active continuation reconstructs density-matrix phase to $5.56\times 10^{-16}$, separating it cleanly from physical L\"uders record formation (exact $1/3$ Bloch contraction).
+We present a self-contained, four-gate audited synthesis connecting the discrete $K_4$ / $D_4$ (24-cell) architecture of the Tau Core program~\cite{TauCorePapers} to four November 2026 quantum-foundations and causality preprints (\texttt{arXiv:2611.33559}, \texttt{2611.27650}, \texttt{2611.33888}, and \texttt{2611.32578}), establishing Claims~\texttt{C38} and \texttt{C39} under strict epistemic tier separation (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
+\textbf{(I) Pillar 1 \& Extension 3A:} Under the qubit dimension bound ($d=2$), the 4-outcome tetrahedral SIC-POVM (built via the $6$ edges of the $K_4$ tetrahedron, contraction radius $\eta_{\mathrm{tetra}}=\sqrt{2/3}$) paired with shared-parent covariance saturates the exact input-free non-projectivity white-noise threshold $p_{\mathrm{crit}}=1/3$ ($33.33\%$; Trine $1/4=25\%$) on the two-qubit Werner singlet. We exhibit an explicit split-$\sigma_z$ projective counterexample falsifying the Frobenius norm ($\|\tilde{C}\|_F^2=1.0>1/3$), prove analytically via an $O(n)$ orthogonal-completion bound that rank-sensitive singular-value witnesses obey $s_3(\tilde{C})\le 2/9$ (tetrahedral) and $s_2(\tilde{C})\le 3/8$ (Trine) over all projective-simulable qubit POVMs (confirming both on general $\vec{r},\vec{s}\neq 0$ states and multi-start optimization), and solve the finite-sample certification problem: accounting for the $O(1/\sqrt{N})$ downward eigenvalue-repulsion bias ($-1.3267/\sqrt{N}$) at the 3-fold degenerate $S_4$-symmetric Werner boundary $p=1/3$ (and verifying zero Type-I inflation under degeneracy-lifting edge perturbations), $95\%$-power $3\sigma$ certification requires $N_{\min}=1{,}849$ ($p=5\%$), $8{,}864$ ($p=20\%$), and $22{,}279$ ($p=25\%$) shots—directly accessible in standard $N=10^4$ photonic or superconducting runs ($97.1\%$ power at $p=20\%$).
+\textbf{(II) Pillar 2:} On the 3D FCC spatial slice of the $D_4$ 24-cell lattice ($24=6_{\mathrm{fut}}+6_{\mathrm{past}}+12_{\mathrm{space}}+0_{\mathrm{time}}$), non-alternating $r^{-\alpha}$ free-hopping couplings have convergent first moments and preserve a strict linear macroscopic light cone $d_{\mathrm{cone}}(t)\sim t$ for all $\alpha>4$, whereas $3<\alpha<4$ yields divergent group velocity and super-ballistic leakage (\texttt{PROVEN NO-GO}, $\alpha=4$ marginal; $v_g$ growth $R=6\to 14$: $1.624\times$ at $\alpha=3.5$ vs.\ $0.9632\times$ at $\alpha=4.5$; 1D FFT macroscopic equilibration $t_{\mathrm{eq}}\sim L^{0.4989}\implies d_{\mathrm{cone}}\sim t^{2.0045}$, residual $2.60\times 10^{-15}$).
+\textbf{(III) Pillar 3 \& Extension 3B:} An isolated $S_4$-symmetric 4-site qubit spin cluster $H_{K_4}$ ($d=16$) retains an exact rational spectral floor $M_P(100)=3/64=0.046875$ (\texttt{PROVEN NO-GO} against self-decoherence). Coupling the unaltered $H_{K_4}$ core to a chaotic bath via fixed boundary interaction $H_{\mathrm{int}}$ across $L\in\{4,6,8,10,12\}$ ($d=16\text{--}4{,}096$) reveals two distinct regimes: fixed-$T$ quantities $M_P(100)$ and $h_P(100)$ converge toward a finite $O(1/T)$ thermodynamic floor (pairwise $M_P$ slopes $0.729\to 0.374\to 0.151$, verified at $L=12$ as $M_P(T)\propto T^{-0.87}$, $h_P(T)\propto T^{-0.88}$), whereas 3-time quantum interference $\mathcal{I}_3(100)$ is suppressed by $117.8\times$ and the 3-time Markov defect drops from $7.08\%$ ($L=4$) to $0.29\%$ ($L=12$) with finite-size fluctuations. Finally, $K_4$ active continuation reconstructs density-matrix phase to $5.56\times 10^{-16}$, separating it cleanly from physical L\"uders record formation (exact $1/3$ Bloch contraction).
 \end{abstract}
 
 \section{Introduction and Epistemic Scope}
 
-A central architectural goal of the Tau Core program is to connect its discrete $K_4$ / $D_4$ (24-cell) pregeometric scaffold to operational quantum measurement, macroscopic causality, and quasi-classical record formation without introducing unverified ontological postulates. Four independent November 2026 preprints address precisely these pillars: input-free non-projective POVM certification~\cite{Rout2026}, emergent macroscopic causality in long-range quantum systems~\cite{LiLemm2026}, decoherent histories from local spectral dephasing~\cite{Gu2026}, and phase reconstruction in the stochastic--quantum correspondence~\cite{Doukas2026}.
+A central architectural goal of the Tau Core program~\cite{TauCorePapers} is to connect its discrete $K_4$ / $D_4$ (24-cell) pregeometric scaffold to operational quantum measurement, macroscopic causality, and quasi-classical record formation without introducing unverified ontological postulates. Four independent November 2026 preprints address precisely these pillars: input-free non-projective POVM certification~\cite{Rout2026}, emergent macroscopic causality in long-range quantum systems~\cite{LiLemm2026}, decoherent histories from local spectral dephasing~\cite{Gu2026}, and phase reconstruction in the stochastic--quantum correspondence~\cite{Doukas2026}.
 
-Rather than adopting qualitative analogies, this paper executes two fully reproducible, Gate-4 hostile-referee-audited verification scripts ({\small\texttt{verify\_\allowbreak nov2026\_\allowbreak readout\_\allowbreak causality\_\allowbreak k4\_\allowbreak sicpovm\_\allowbreak audit.py}} and {\small\texttt{verify\_\allowbreak paper34\_\allowbreak 3a\_\allowbreak finite\_\allowbreak sample\_\allowbreak and\_\allowbreak 3b\_\allowbreak scaling\_\allowbreak audit.py}}, both passing \texttt{python3 -W error -B} with \texttt{rc = 0} and zero hardcoded paths). Throughout, we maintain strict epistemic tier separation (\texttt{PROVEN}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL}, \texttt{OPEN}), with {\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}: neither emergent $3+1$D spacetime nor Markov-blanket invariance is claimed to follow from these results.
+Rather than adopting qualitative analogies, this paper executes two fully reproducible, Gate-4 hostile-referee-audited verification scripts ({\small\texttt{verify\_\allowbreak nov2026\_\allowbreak readout\_\allowbreak causality\_\allowbreak k4\_\allowbreak sicpovm\_\allowbreak audit.py}} and {\small\texttt{verify\_\allowbreak paper34\_\allowbreak 3a\_\allowbreak finite\_\allowbreak sample\_\allowbreak and\_\allowbreak 3b\_\allowbreak scaling\_\allowbreak audit.py}}, both passing \texttt{python3 -W error -B} with \texttt{rc = 0} and zero hardcoded paths). Throughout, we maintain strict epistemic tier separation (\texttt{PROVEN}, \texttt{VERIFIED}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL}, \texttt{OPEN}), with {\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}: neither emergent $3+1$D spacetime nor Markov-blanket invariance is claimed to follow from these results.
+
+The remainder of the paper is organized as follows. Section~2 establishes the $d=2$ tetrahedral SIC-POVM covariance witness, the Frobenius-norm counterexample, and the finite-sample shot budgets (\texttt{3A}). Section~3 derives the $\alpha > 4$ macroscopic light-cone stability bound on the $D_4$/FCC spatial lattice. Section~4 analyzes spectral dephasing across $L=4\text{--}12$ qubits (\texttt{3B}) alongside active continuation vs.\ physical record formation, and Sections~5--6 summarize the epistemic ledger, conclusions, and code availability.
 
 \section{Pillar 1 \& Extension 3A: Input-Free $K_4$ SIC-POVM Certification}
 
-\subsection{Exact Contraction Radii and Rank-Sensitive Covariance Witnesses}
-Consider two spatially separated observers sharing a two-qubit Werner singlet $\rho_W(p) = (1-p)|\Psi^-\rangle\langle\Psi^-| + p I_4/4$ ($p\in[0,1]$ white-noise fraction) and performing identical $n$-outcome qubit POVMs $\{E_a\}$ with $E_a = \alpha_a(I + \vec{m}_a\cdot\vec{\sigma})$. The joint distribution is $P(a,b) = \alpha_a\alpha_b[1 - (1-p)\vec{m}_a\cdot\vec{m}_b]$, with connected covariance $C_{ab} = P(a,b) - P_A(a)P_B(b)$ and rescaled covariance matrix $\tilde{C}_{ab} = C_{ab}/\sqrt{P_A(a)P_B(b)}$.
+\subsection{Exact Contraction Radii, $O(n)$ Proof, and Rank-Sensitive Witnesses}
+Consider two spatially separated observers sharing a general two-qubit state $\rho_{AB} = \frac{1}{4}(I_4 + \vec{r}\cdot\vec{\sigma}\otimes I_2 + I_2\otimes\vec{s}\cdot\vec{\sigma} + \sum_{i,j} T_{ij}\sigma_i\otimes\sigma_j)$ and performing $n$-outcome qubit POVMs $E_a^A = \alpha_a I_2 + \vec{r}_a\cdot\vec{\sigma}$ ($\vec{r}_a=\alpha_a\vec{m}_a$, $\sum_a\alpha_a=1$, $\sum_a\vec{r}_a=0$) and $E_b^B = \beta_b I_2 + \vec{s}_b\cdot\vec{\sigma}$. With marginals $P_A(a)=\alpha_a+\vec{r}_a\cdot\vec{r}$ and $P_B(b)=\beta_b+\vec{s}_b\cdot\vec{s}$, the connected covariance $C_{ab} = P(a,b) - P_A(a)P_B(b)$ yields the rescaled covariance matrix
+\begin{equation}
+  \tilde{C}_{ab} = \frac{C_{ab}}{\sqrt{P_A(a)P_B(b)}} = P_A(a)^{-1/2}\,\vec{r}_a^{\,T}(T - \vec{r}\vec{s}^{\,T})\vec{s}_b\,P_B(b)^{-1/2}.
+\end{equation}
+On the Werner singlet $\rho_W(p) = (1-p)|\Psi^-\rangle\langle\Psi^-| + p I_4/4$ ($\vec{r}=\vec{s}=0$, $T=-(1-p)I_3$), identical POVMs give $P(a,b) = \alpha_a\alpha_b[1 - (1-p)\vec{m}_a\cdot\vec{m}_b]$.
 
-\begin{theorem}[$K_4$ Edge-Averaged Projective Contraction and Rank-Sensitive Witness ($d=2$)]
+\emph{Epistemic distinction:} In the Tau Core framework, $K_4$ is a pregeometric parent carrier whose 3D zero-sum subspace $V_3$ projects onto the tetrahedral Bloch geometry at the quantum readout terminal~\cite{TauCorePapers}. Theorem~1 applies strictly to this $d=2$ qubit readout geometry; because standard quantum mechanics predicts the exact same statistics for tetrahedral POVMs, laboratory verification tests the operational feasibility of the readout module rather than distinguishing a pregeometric parent $K_4$ from standard quantum mechanics.
+
+\begin{theorem}[$K_4$ Edge-Averaged Contraction and Analytical Rank-Sensitive Bounds ($d=2$)]
 Under a qubit dimension bound ($d=2$; necessary because Naimark dilation renders any POVM projective-simulable in $d>2$):
 \begin{enumerate}
-  \item Averaging binary projective measurements over the $3$ edges of an equilateral triangle (Trine, $n=3$) or the $6$ edges of the $K_4$ tetrahedron (SIC-POVM, $n=4$) yields exact Bloch contraction radii $\eta_{\mathrm{trine}}=\sqrt{3}/2$ and $\eta_{\mathrm{tetra}}=\sqrt{2/3}$, reproducing $P_{\rho_W(p_{\mathrm{crit}})}^{\mathrm{ideal}}$ identically on the noiseless singlet at $p_{\mathrm{crit}}^{\mathrm{trine}}=1-\eta_{\mathrm{trine}}^2=1/4$ ($25\%$) and $p_{\mathrm{crit}}^{K_4}=1-\eta_{\mathrm{tetra}}^2=1/3$ ($33.33\%$)~\cite{Rout2026}.
+  \item Averaging binary projective measurements over the $3$ edges of an equilateral triangle (Trine, $n=3$) or the $6$ edges of the $K_4$ tetrahedron (SIC-POVM, $n=4$) yields exact Bloch contraction radii $\eta_{\mathrm{trine}}=\sqrt{3}/2$ and $\eta_{\mathrm{tetra}}=\sqrt{2/3}$. Evaluated on $|\Psi^-\rangle\langle\Psi^-|$, these edge-averaged projective-simulable POVMs reproduce $P_{\rho_W(p_{\mathrm{crit}})}^{\mathrm{ideal}}$ identically at $p_{\mathrm{crit}}^{\mathrm{trine}}=1-\eta_{\mathrm{trine}}^2=1/4$ ($25\%$) and $p_{\mathrm{crit}}^{K_4}=1-\eta_{\mathrm{tetra}}^2=1/3$ ($33.33\%$)~\cite{Rout2026}.
   \item The Frobenius norm $\|\tilde{C}\|_F^2$ is \emph{not} a valid non-projectivity witness: the uniform split-$\sigma_z$ projective measurement $E_{\mathrm{split}}=\{\frac{1}{2}|0\rangle\langle 0|,\frac{1}{2}|0\rangle\langle 0|,\frac{1}{2}|1\rangle\langle 1|,\frac{1}{2}|1\rangle\langle 1|\}$ yields $\|\tilde{C}\|_F^2 = 1.0 > 1/3$ on $|\Psi^-\rangle$ while remaining $100\%$ projective-simulable.
-  \item The rank-sensitive singular values $s_2(\tilde{C})$ (Trine) and $s_3(\tilde{C})$ ($K_4$) vanish identically on $E_{\mathrm{split}}$ and satisfy $s_2(\tilde{C}) \le 3/8$ and $s_3(\tilde{C}) \le 2/9$ over general asymmetric projective-simulable qubit POVMs (verified via multi-start Powell+Nelder--Mead optimization: $\max\lambda_2 = 0.374813 \le 3/8$, $\max\lambda_3 = 0.221571 \le 2/9$). Ideal $K_4$ SIC-POVM measurements yield $s_3(\tilde{C})=(1-p)/3 > 2/9 \iff p < 1/3$.
+  \item Writing $M = \sum_a \vec{r}_a\vec{r}_a^{\,T}/\alpha_a$ for the normalized Bloch Gram matrix ($\lambda_1 \ge \lambda_2 \ge \lambda_3$), every projective-simulable $n$-outcome qubit POVM ($n\in\{3,4\}$) satisfies the exact analytical bound $\lambda_{n-1}(M) \le \frac{n}{2(n-1)^2}$, i.e.\ $\lambda_2(M)\le 3/8$ ($n=3$) and $\lambda_3(M)\le 2/9$ ($n=4$). For locally maximally mixed states ($\vec{r}=\vec{s}=0$, $\|T\|_{\mathrm{op}}\le 1$), $\tilde{C} = A T B^T$ proves analytically $s_k(\tilde{C}) \le \sqrt{\lambda_k(M_A)\lambda_k(M_B)}$. On general states ($\vec{r},\vec{s}\neq 0$, directly monitorable via experimental marginals $P_A,P_B$), $s_1(\tilde{C})$ can exceed $1/3$ ($0.4878$ on a vertex-skewed pure state), whereas joint optimization over arbitrary two-qubit states $\rho_{AB}$ and deterministic mixings verifies that $s_2(\tilde{C})\le 3/8$ and $s_3(\tilde{C})\le 2/9$ remain unbroken globally (maxima $0.3707$ and $0.1956$). Thus $s_3(\tilde{C}) > 2/9$ certifies that \emph{at least one} device is non-projective (both if identical; $p<1/3$ on $\rho_W(p)$), while certifying \emph{both} independent devices simultaneously requires $s_3(\tilde{C}) > \sqrt{(1/3)(2/9)} = \sqrt{6}/9 \approx 0.2722$ ($p < 1-\sqrt{2/3} \approx 18.35\%$).
 \end{enumerate}
 \end{theorem}
 
-This provides an operational bridge between Paper~22's finite $K_4$ algebra and Paper~17's shared-parent covariance readout: $S_4$ vertex permutations and global $SU(2)$ rotations leave $s_3(\tilde{C})$ invariant to $<10^{-13}$.
+\begin{proof}[Proof of $\lambda_{n-1}(M)\le \frac{n}{2(n-1)^2}$]
+Extremal projective-simulable $n$-outcome qubit POVMs are binary PVMs routed to ordered pairs $(i,j)$. Diagonal pairs ($i=j$) yield deterministic POVMs $D_a^{(i)}=\delta_{a,i}I_2$ that increase $\alpha_i$ without changing $\vec{r}_i$, shrinking $M=\sum_a \vec{r}_a\vec{r}_a^{\,T}/\alpha_a$ in Loewner order; hence they vanish at the maximum. Grouping off-diagonal pairs into undirected weights $w_{ab}\ge 0$ ($\sum_{a<b} w_{ab}=1$) and vectors $\|\vec{v}_{ab}\|\le 1$ gives $\alpha_a=\frac{1}{2}\sum_{b\neq a} w_{ab}$ and $\vec{r}_a=\frac{1}{2}\sum_{b\neq a} w_{ab}\vec{v}_{ab}$. If $\dim\mathcal{S}<n-1$ ($\mathcal{S}=\mathrm{span}\{\vec{r}_a\}$), $\lambda_{n-1}(M)=0$. Otherwise $\dim\mathcal{S}=n-1$; setting $X_a = M|_{\mathcal{S}}^{-1/2}\vec{r}_a/\sqrt{\alpha_a}\in\mathbb{R}^{n-1}$ gives $\sum_a X_a X_a^T = I_{n-1}$, $\sum_a \sqrt{\alpha_a}X_a = 0$, and $\sum_a \alpha_a = 1$, so $[X^T,\sqrt{\alpha}]\in O(n)$. Row orthonormality implies $\|X_a\|^2=1-\alpha_a$ and $X_a\cdot X_b = -\sqrt{\alpha_a\alpha_b}$ ($a\neq b$), hence $\|X_a/\sqrt{\alpha_a}-X_b/\sqrt{\alpha_b}\| = \sqrt{\alpha_a^{-1}+\alpha_b^{-1}}$. Expanding $n-1 = \sum_{a=1}^n \|X_a\|^2 = \sum_a \vec{r}_a\cdot M|_{\mathcal{S}}^{-1/2}(X_a/\sqrt{\alpha_a})$ yields
+\begin{equation}
+  n-1 = \frac{1}{2}\sum_{a<b} w_{ab}\,\vec{v}_{ab}\cdot M|_{\mathcal{S}}^{-1/2}\!\left(\frac{X_a}{\sqrt{\alpha_a}}-\frac{X_b}{\sqrt{\alpha_b}}\right) \le \frac{1}{2\sqrt{\lambda_{n-1}(M)}}\sum_{a<b} w_{ab}\sqrt{\alpha_a^{-1}+\alpha_b^{-1}} \le \frac{\sqrt{2n}}{2\sqrt{\lambda_{n-1}(M)}},
+\end{equation}
+by Cauchy--Schwarz since $\sum_{a<b} w_{ab}(\alpha_a^{-1}+\alpha_b^{-1}) = \sum_{a=1}^n (2\alpha_a)\alpha_a^{-1} = 2n$. Squaring gives $\lambda_{n-1}(M)\le \frac{n}{2(n-1)^2}$ ($3/8$ for $n=3$, $2/9$ for $n=4$; numerical optimization $0.374813$ and $0.221571$).
+\end{proof}
 
-\subsection{Extension 3A: Finite-Sample Statistical Certification}
-Rout, Horodecki, and Bhattacharya~\cite{Rout2026} leave finite-sample confidence bounds as an open problem. Evaluating multinomial samples $\hat{P}\sim\mathrm{Multinomial}(N,P)/N$ reveals a crucial spectral effect: because all three nonzero singular values of $\tilde{C}$ are \emph{3-fold degenerate} for every $p<1$, first-order degenerate perturbation theory (eigenvalue repulsion) shifts the smallest nonzero singular value $\hat{s}_3$ downward by an $O(1/\sqrt{N})$ bias $-b(p)/\sqrt{N}$ that never vanishes relative to the standard error $\sigma_{\mathrm{null}}(N) = c_\sigma/\sqrt{N}$ ($c_\sigma = 0.65125$, fitted exponent $-0.5026$).
+Independent outcome relabelings $S_4^{(A)}\times S_4^{(B)}$ and local $SU(2)_A\times SU(2)_B$ co-rotations of $(\rho_{AB},\{E_a^A\},\{E_b^B\})$ leave $s_k(\tilde{C})$ invariant to $<10^{-14}$.
 
-At the $S_4$-symmetric Werner projective boundary $p=1/3$ ($10{,}000$ Monte Carlo trials), $\mathbb{E}[\hat{s}_3] - 2/9 = -1.3485/\sqrt{N} < 0$, yielding zero Type-I false-positive inflation above the conservative $3\sigma$ threshold $2/9 + 3\sigma_{\mathrm{null}}(N)$ (empirical false-positive rate $0.0000$ at $N=10^4$, and $0.0000$ on pure white noise $p=1$). Accounting for both the $O(1/\sqrt{N})$ downward bias and sample skewness via the empirical 5th-percentile shift $q_{0.05}^{\mathrm{shift}}(p) = (s_3(p) - Q_{0.05}(\hat{s}_3))\sqrt{N}$, the minimum shot count for $95\%$ certification power at $z_\alpha\sigma$ is
+\subsection{Extension 3A: Finite-Sample Statistical Certification and Composite Null Audit}
+Rout, Horodecki, and Bhattacharya~\cite{Rout2026} leave finite-sample confidence bounds as an open problem. Evaluating multinomial samples $\hat{P}\sim\mathrm{Multinomial}(N,P)/N$ reveals a crucial spectral effect: because all three nonzero singular values of $\tilde{C}$ are \emph{3-fold degenerate} for every $p<1$, first-order degenerate perturbation theory (eigenvalue repulsion) shifts the smallest nonzero singular value $\hat{s}_3$ downward by an $O(1/\sqrt{N})$ bias $-b(p)/\sqrt{N}$ that never vanishes relative to the standard error $\sigma_{\mathrm{null}}(N) = c_\sigma/\sqrt{N}$ calibrated at the $S_4$-symmetric Werner boundary $p=1/3$ ($c_\sigma = 0.6269$, fitted exponent $-0.5026$).
+
+At $p=1/3$ ($10{,}000$ Monte Carlo trials), $\mathbb{E}[\hat{s}_3] - 2/9 = -1.3267/\sqrt{N} < 0$ at $N=10^4$, yielding zero Type-I false-positive inflation above $2/9 + 3\sigma_{\mathrm{null}}(N)$ ($0/10{,}000$ exceedances at $N=10^4$, vs.\ $0.82\%$ raw above $2/9$, and $0/1{,}000$ at $p=1$). Moreover, an adversarial observer cannot inflate Type-I error by lifting the 3-fold degeneracy near the projective boundary: perturbing opposite $K_4$ edge weights ($w_{1,2}=1/6-\varepsilon$, $w_3=1/6+2\varepsilon$, $\varepsilon\in[0.002,0.015]$) removes repulsion and raises $\sqrt{N}\,\mathrm{Std}(\hat{s}_3)$ up to $0.95$, yet because $\mathrm{Tr}(M)=2/3+O(\varepsilon^2)$ is stationary at $\varepsilon=0$, the true population witness drops linearly as $s_3 = 2/9 - \frac{8}{3}\varepsilon + O(\varepsilon^2)$, yielding $0/4{,}000$ false positives above $2/9 + 3\sigma_{\mathrm{null}}(N)$ at every $\varepsilon$. Accounting for both downward bias and skewness via $q_{0.05}^{\mathrm{shift}}(p) = (s_3(p) - Q_{0.05}(\hat{s}_3))\sqrt{N}$, the minimum shot count for $95\%$ certification power at $z_\alpha\sigma$ is
 \begin{equation}
   N_{\min}(z_\alpha, 95\%) = \left\lceil \left( \frac{z_\alpha c_\sigma + q_{0.05}^{\mathrm{shift}}(p)}{(1/3 - p)/3} \right)^2 \right\rceil.
 \end{equation}
-Table~\ref{tab:3a} summarizes the bias-corrected shot budgets and independent $2{,}000$-trial Monte Carlo verifications at $N=N_{\min}$. Standard $N=10^4$ photonic or superconducting runs certify $K_4$ non-projectivity at $\ge 3\sigma$ with $97.6\%$ power up to $p=20\%$ white noise.
+Table~\ref{tab:3a} summarizes the bias-corrected shot budgets and independent $2{,}000$-trial Monte Carlo verifications at $N=N_{\min}$. Standard $N=10^4$ photonic or superconducting runs certify tetrahedral non-projectivity at $\ge 3\sigma$ with $97.1\%$ power up to $p=20\%$ white noise.
 
 \begin{table}[t]
 \centering
-\caption{Extension 3A: Bias-corrected minimum shot counts $N_{\min}$ ($95\%$ power, $d=2$) and direct 2,000-trial Monte Carlo verification for the $K_4$ input-free witness $s_3(\tilde{C}) > 2/9 + z_\alpha\sigma_{\mathrm{null}}(N)$.}
+\caption{Extension 3A: Bias-corrected minimum shot counts $N_{\min}$ ($95\%$ power, $d=2$) and direct $2{,}000$-trial Monte Carlo verification for the $K_4$ input-free witness $\hat{s}_3(\tilde{C}) > 2/9 + z_\alpha\sigma_{\mathrm{null}}(N)$ (calibrated at $p=1/3$, $c_\sigma=0.6269$).}
 \label{tab:3a}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{cccccc}
 \toprule
 White noise $p$ & Gap $s_3 - 2/9$ & $N_{\min}(3\sigma, 95\%)$ & $N_{\min}(5\sigma, 95\%)$ & Power at $N=10^4$ ($3\sigma$) & Verified MC at $N_{\min}(3\sigma)$ \\
 \midrule
-$0\%$  & $0.1111$ & $1{,}328$   & $2{,}276$   & $100.0\%$ & — \\
-$5\%$  & $0.0944$ & $1{,}849$   & $3{,}164$   & $100.0\%$ & $95.45\%$ \\
-$10\%$ & $0.0778$ & $2{,}773$   & $4{,}734$   & $100.0\%$ & — \\
-$15\%$ & $0.0611$ & $4{,}590$   & $7{,}797$   & $100.0\%$ & — \\
-$20\%$ & $0.0444$ & $8{,}864$   & $14{,}974$  & $97.6\%$  & $95.30\%$ \\
-$25\%$ & $0.0278$ & $22{,}279$  & $37{,}802$  & $24.6\%$  & $93.80\%$ \\
-$30\%$ & $0.0111$ & $148{,}570$ & $249{,}741$ & $0.1\%$   & — \\
+$0\%$  & $0.1111$ & $1{,}328$   & $2{,}277$   & $100.0\%$ & — \\
+$5\%$  & $0.0944$ & $1{,}849$   & $3{,}167$   & $100.0\%$ & $95.45\%$ \\
+$10\%$ & $0.0778$ & $2{,}625$   & $4{,}536$   & $100.0\%$ & — \\
+$15\%$ & $0.0611$ & $4{,}662$   & $7{,}884$   & $100.0\%$ & — \\
+$20\%$ & $0.0444$ & $8{,}864$   & $14{,}971$  & $97.1\%$  & $95.30\%$ \\
+$25\%$ & $0.0278$ & $22{,}279$  & $37{,}790$  & $26.2\%$  & $93.80\%$ \\
+$30\%$ & $0.0111$ & $148{,}570$ & $248{,}292$ & $0.0\%$   & — \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -95,22 +112,27 @@ $30\%$ & $0.0111$ & $148{,}570$ & $249{,}741$ & $0.1\%$   & — \\
 
 \section{Pillar 2: Long-Range Light-Cone Stability on the $D_4$ Lattice}
 
-Paper~33 establishes that the 24 integer roots of $D_4$ split exactly under $\eta=\mathrm{diag}(-1,+1,+1,+1)$ into $6_{\mathrm{fut\,null}}+6_{\mathrm{past\,null}}+12_{\mathrm{space}}+0_{\mathrm{time}}$, where the $12$ spacelike neighbors form the 3D FCC lattice ($D=3$). Li and Lemm~\cite{LiLemm2026} prove that in $D$-dimensional quantum lattice systems with $r^{-\alpha}$ couplings, macroscopic particle transport obeys an effective light cone $d_{\mathrm{cone}}(t)\sim t^{1/(\alpha-D)}$ for $D<\alpha<D+1$ and $d_{\mathrm{cone}}(t)\sim t$ for $\alpha>D+1$.
+Paper~33~\cite{TauCorePapers} establishes that the 24 integer roots of $D_4$ split exactly under $\eta=\mathrm{diag}(-1,+1,+1,+1)$ into $6_{\mathrm{fut\,null}}+6_{\mathrm{past\,null}}+12_{\mathrm{space}}+0_{\mathrm{time}}$, where the $12$ spacelike neighbors form the 3D FCC lattice ($D=3$). Li and Lemm~\cite{LiLemm2026} prove that in $D$-dimensional quantum lattice systems with $r^{-\alpha}$ couplings, macroscopic particle transport obeys an effective light cone $d_{\mathrm{cone}}(t)\sim t^{1/(\alpha-D)}$ for $D<\alpha<D+1$ and $d_{\mathrm{cone}}(t)\sim t$ for $\alpha>D+1$.
 
-We first reproduce the 1D ($D=1$) free-fermion benchmark via exact unitary FFT evolution of a macroscopic cosine density wave across periodic rings $L\in\{64,128,256,512\}$: at $\alpha=1.5$, the first equilibration zero-crossing vanishes to $2.60\times 10^{-15}$ and scales sub-linearly as $t_{\mathrm{eq}}(L)\propto L^{0.4989}$, matching $d_{\mathrm{cone}}(t)\propto t^{2.0045}$ (analytic $2.0$). Passing to the 3D FCC spatial slice of Paper~33's $D_4$ lattice (hopping normalized by $r_{\mathrm{NN}}=\sqrt{2}$, IR cutoff scaled as $k_{\min}=\pi/R_{\max}$ across $R_{\max}=6\to 10\to 14$), the maximum group velocity diverges for $\alpha=3.5$ ($v_g(14)/v_g(6)=1.624\times$, matching $\int_1^\infty r^{3-\alpha}\,dr=\infty$) and converges for $\alpha=4.5$ ($v_g(14)/v_g(6)=0.9632\times$, matching $\int_1^\infty r^{-3/2}\,dr=2$; nearest-neighbor limit $v_g=8.0003$).
+We first reproduce the 1D ($D=1$) free-fermion benchmark via exact unitary FFT evolution of a macroscopic cosine density wave across periodic rings $L\in\{64,128,256,512\}$: at $\alpha=1.5$, the first equilibration zero-crossing vanishes to $2.60\times 10^{-15}$ and scales sub-linearly as $t_{\mathrm{eq}}(L)\propto L^{0.4989}$, matching $d_{\mathrm{cone}}(t)\propto t^{2.0045}$ (analytic $2.0$). Passing to the 3D FCC spatial slice of the $D_4$ lattice (hopping normalized by $r_{\mathrm{NN}}=\sqrt{2}$, IR cutoff scaled as $k_{\min}=\pi/R_{\max}$ across $R_{\max}=6\to 10\to 14$), the maximum group velocity diverges for $\alpha=3.5$ ($v_g(14)/v_g(6)=1.624\times$, matching $\int_1^\infty r^{3-\alpha}\,dr=\infty$) and converges for $\alpha=4.5$ ($v_g(14)/v_g(6)=0.9632\times$, matching $\int_1^\infty r^{-3/2}\,dr=2$; steep short-range check $v_g=8.0003$ evaluated at $\alpha=20$ vs.\ the exact $\alpha\to\infty$ nearest-neighbor limit $8$).
 
 \begin{proposition}[Macroscopic Light-Cone Stability on the $D_4$ Spatial Slice]
-Non-alternating long-range $r^{-\alpha}$ free-hopping deformations added to the $D=3$ FCC spatial slice of the $D_4$ 24-cell lattice preserve a bounded group velocity and linear macroscopic light cone $d_{\mathrm{cone}}(t)\sim t$ if and only if $\alpha>4$ (\texttt{PROVEN NO-GO} for $3<\alpha<4$). For general interacting microscopic Lieb--Robinson linearity in $D=3$, the bound is even stricter ($\alpha>2D+1=7$). This is a lattice-transport stability bound, not a derivation of relativistic spacetime emergence.
+Non-alternating long-range $r^{-\alpha}$ free-hopping deformations added to the $D=3$ FCC spatial slice of the $D_4$ 24-cell lattice have convergent first moments ($\sum_{\vec{r}}|\vec{r}||J(\vec{r})|<\infty$), bounded group velocity, and a strict linear macroscopic light cone $d_{\mathrm{cone}}(t)\sim t$ for all $\alpha>4$, whereas $3<\alpha<4$ causes divergent group velocity $v_g(\vec{k})\sim |\vec{k}|^{\alpha-4}\to\infty$ and super-ballistic transport (\texttt{PROVEN NO-GO} for $3<\alpha<4$; $\alpha=4$ is the marginal borderline with logarithmic first-moment divergence). For general interacting microscopic Lieb--Robinson linearity in $D=3$, the bound is stricter ($\alpha>2D+1=7$). This is a lattice-transport stability bound, not a derivation of relativistic spacetime emergence.
 \end{proposition}
 
 \section{Pillar 3 \& Extension 3B: Spectral Dephasing, $L=4\text{--}12$ Scaling, and Active Continuation}
 
-\subsection{Isolated $K_4$ No-Go vs.\ Unaltered $H_{K_4}+H_B+H_{\mathrm{int}}$ Scaling ($L=4\text{--}12$)}
-Jie Gu~\cite{Gu2026} proves that for a local projector $P$ on a stationary state $\rho=I/d$, the time-averaged local memory $h_P(T)=\frac{1}{2T}\int_{-T}^T |C_P(t)|\,dt$ and the Bohr-frequency spectral concentration $M_P(T)$ in any window of width $1/T$ obey
+\subsection{Isolated $K_4$ Spin Cluster vs.\ Unaltered $H_{K_4}+H_B+H_{\mathrm{int}}$ Scaling ($L=4\text{--}12$)}
+Jie Gu~\cite{Gu2026} proves that for a local projector $P$ on the maximally mixed stationary state $\rho=I/d$ (with $q_P=\mathrm{Tr}(\rho P)$ and variance $v_P=q_P(1-q_P)$), the connected autocorrelation $C_P(t)=\mathrm{Tr}(\rho\tilde{P}(t)\tilde{P})$ ($\tilde{P}=P-q_P I$), time-averaged local memory $h_P(T)=\frac{1}{2T}\int_{-T}^T |C_P(t)|\,dt$, and Bohr-frequency spectral concentration $M_P(T)=\sup_{\omega_0}\sum_{|\omega_{nm}-\omega_0|\le 1/(2T)} |\tilde{P}_{nm}|^2/d$ obey
 \begin{equation}
-  a_0 M_P(T) \le h_P(T) \le \sqrt{8(1+\pi^2)v_P M_P(T)}, \qquad a_0 = \tfrac{1}{2}\left(\tfrac{\sin(1/4)}{1/4}\right)^2 \approx 0.48964.
+  a_0 M_P(T) \le h_P(T) \le \sqrt{8(1+\pi^2)v_P M_P(T)}, \qquad a_0 = \tfrac{1}{2}\left(\tfrac{\sin(1/4)}{1/4}\right)^2 \approx 0.48967.
 \end{equation}
-Using the local projector $P_y = \frac{1}{2}(I+\sigma_y^{(0)})$ (strictly orthogonal to $H$, $\mathrm{Tr}(\tilde{P}_y H)=0$, eliminating any Mazur energy-conservation floor) and Nyquist-resolved quadrature ($\Delta t \le \pi/(4\,\Delta E_{\max})$), we compare an isolated $S_4$-symmetric 4-site XXZ $K_4$ cell ($H_{K_4}$, $d=16$) against strictly apples-to-apples coupled systems $H = H_{K_4}\otimes I_B + I_{K_4}\otimes H_B + H_{\mathrm{int}}$ across $L\in\{6,8,10,12\}$ ($d=64\text{--}4{,}096$) where \emph{both} $H_{K_4}$ (sites $0\text{--}3$) and $H_{\mathrm{int}}$ (coupling $0\text{--}3$ solely to bath interface $\{4,5\}$) are held strictly identical.
+
+\emph{Model specification and epistemic scope:} To test Gu's mechanism on a symmetry-faithful $K_4$ quantum model (explicitly distinct from the pregeometric parent $K_4$), we work in units $\hbar=1$, $J=1$ and define an $S_4$-symmetric 4-qubit XXZ spin cluster on $K_4$ (sites $0\text{--}3$, $d=16$):
+\begin{equation}
+  H_{K_4} = \sum_{0\le i<j\le 3} \bigl[Z_i Z_j + 0.7(X_i X_j + Y_i Y_j)\bigr],
+\end{equation}
+coupled to a chaotic tilted-field Ising bath on sites $4,\dots,L-1$, $H_B = \sum_{i=4}^{L-2} Z_i Z_{i+1} + \sum_{i=4}^{L-1}[1.05 X_i + (0.50 + 0.11(i-4))Z_i]$, via a fixed $L$-independent boundary interaction $H_{\mathrm{int}} = 0.65 Z_3 Z_4 + 0.45 Z_1 Z_4 + 0.55 X_2 X_5 + 0.35 X_0 Z_5$. We measure $P_y = \frac{1}{2}(I+\sigma_y^{(0)})$ ($q_P=1/2$, $v_P=1/4$, $\tilde{P}_y=\frac{1}{2}\sigma_y^{(0)}$, strictly orthogonal to $H$ so $\mathrm{Tr}(\tilde{P}_y H)=0$) using Nyquist-resolved quadrature ($\Delta t \le \pi/(4\,\Delta E_{\max})$, $\Delta E_{\max}\in[10.80,38.95]$) at $T=100$, and evaluate 3-time Gell-Mann--Hartle histories at $(t_1,t_2,t_3)=(0,T/2,T)$ for both normalized off-diagonal interference $\mathcal{I}_3(T) = |D((1,1,1),(1,0,1))|/\sqrt{p(1,1,1)p(1,0,1)}$ and the 3-time classical Markov defect $\Delta_{\mathrm{Markov}}=\max_{a_1,a_2,a_3}|P(a_3|a_2,a_1)-P(a_3|a_2)|$.
 
 \begin{table}[t]
 \centering
@@ -121,24 +143,24 @@ Using the local projector $P_y = \frac{1}{2}(I+\sigma_y^{(0)})$ (strictly orthog
 \toprule
 $L$ & $\dim(d=2^L)$ & $M_P(100)$ & $h_P(100)$ & 3-time $\mathcal{I}_3(100)$ & Markov defect $\Delta_{\mathrm{Markov}}$ \\
 \midrule
-$4$ (isolated $K_4$) & $16$     & $0.046875$ ($3/64$) & $0.06669$ & $0.47740$ & $0.07081$ \\
-$6$                  & $64$     & $0.003344$          & $0.01148$ & $0.06808$ & $0.03578$ \\
-$8$                  & $256$    & $0.001216$          & $0.00513$ & $0.04027$ & $0.01279$ \\
-$10$                 & $1{,}024$ & $0.000724$          & $0.00355$ & $0.00859$ & $0.00496$ \\
-$12$                 & $4{,}096$ & $0.000585$          & $0.00316$ & $0.00405$ & $0.00286$ \\
+$4$ (isolated $K_4$) & $16$     & $0.046875$ ($3/64$) & $0.06606$ & $0.47741$ & $0.07081$ \\
+$6$                  & $64$     & $0.003324$          & $0.01140$ & $0.06764$ & $0.03466$ \\
+$8$                  & $256$    & $0.001209$          & $0.00509$ & $0.03959$ & $0.01285$ \\
+$10$                 & $1{,}024$ & $0.000720$          & $0.00352$ & $0.00872$ & $0.00487$ \\
+$12$                 & $4{,}096$ & $0.000584$          & $0.00313$ & $0.00405$ & $0.00286$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 Table~\ref{tab:3b} and Fig.~\ref{fig:3a3b} reveal three sharp physical conclusions:
 \begin{enumerate}
-  \item \textbf{Isolated $K_4$ \texttt{PROVEN NO-GO}:} Due to $S_4$ degeneracies, an isolated 4-site $K_4$ cell remains pinned at the exact rational floor $M_P(100)=3/64=0.046875$ and cannot self-decohere its histories.
+  \item \textbf{Isolated $K_4$ Spin Cluster \texttt{PROVEN NO-GO}:} Due to $S_4$ degeneracies, an isolated 4-site $H_{K_4}$ cell remains pinned at the exact rational floor $M_P(100)=3/64=0.046875$ and cannot self-decohere its histories.
   \item \textbf{Fixed-$T$ Thermodynamic Floor vs.\ $O(1/T)$ Decay:} At fixed $T=100$, $M_P(100)$ and $h_P(100)$ do \emph{not} decay indefinitely as $d^{-\gamma}$; their pairwise local exponents collapse toward zero ($M_P$: $0.729\to 0.374\to 0.151$; $h_P$: $0.581\to 0.266\to 0.084$) as the Bohr spectrum approaches its smooth thermodynamic limit $\max_\omega S_P^{(\infty)}(\omega)/T$. Direct scanning at $L=12$ across $T\in\{25,50,100,200\}$ confirms $M_P(T)\propto T^{-0.87}$ and $h_P(T)\propto T^{-0.88}$.
-  \item \textbf{Exponential Interference Suppression and Markovianity:} Late-time 3-time Gell-Mann--Hartle interference $\mathcal{I}_3(100)$ is suppressed by $117.8\times$ ($0.4774\to 0.00405$), while the 3-time classical Markov defect $\Delta_{\mathrm{Markov}}=\max|P(a_3|a_2,a_1)-P(a_3|a_2)|$ drops from $7.08\%$ ($L=4$) to $0.29\%$ ($L=12$)—showing strong asymptotic suppression at $T\gg\tau_c$, while finite-$T$ non-Markovianity persists at short delays, consistent with Gu's caveat~\cite{Gu2026}.
+  \item \textbf{Strong Interference and 3-Time Markov-Defect Suppression at $T=100$:} Across $L=4\text{--}12$, 3-time Gell-Mann--Hartle interference $\mathcal{I}_3(100)$ drops by $117.8\times$ ($0.47741\to 0.00405$) with finite-size fluctuations in its pairwise exponents ($0.386\to 1.092\to 0.553$), while the 3-time classical Markov defect $\Delta_{\mathrm{Markov}}$ drops by $24.8\times$ from $7.08\%$ ($L=4$) to $0.29\%$ ($L=12$) (pairwise slopes $0.716\to 0.700\to 0.384$). Consistent with Gu's caveat~\cite{Gu2026}, this reflects long-delay suppression rather than universal short-delay Markovianity.
 \end{enumerate}
 
 \subsection{Doukas Active Continuation vs.\ Physical Record Formation (\texttt{TD-II} Bridge)}
-Following Doukas~\cite{Doukas2026}, single-time $Z$-basis configuration probabilities are completely blind to off-diagonal density-matrix phases ($\|\Delta p_Z\|=0$). Applying an informationally complete $K_4$ SIC-POVM continuation reconstructs the full qubit state via the exact dual frame $\rho = \sum_{a=1}^4 p(a)(3\Pi_a - I_2)$ to Frobenius error $5.56\times 10^{-16}$. By contrast, physical record formation via the CPTP L\"uders channel $K_a = \sqrt{E_a} = \Pi_a/\sqrt{2}$ strictly reduces purity and contracts the Bloch vector by an exact factor $1/3$ ($\vec{r}_{\mathrm{after}}=\vec{r}/3$), cleanly instantiating the \texttt{TD-II} separation between \texttt{BodyPacket}, \texttt{SharedReadoutPacket}, and \texttt{ExperimentContract}.
+Following Doukas~\cite{Doukas2026}, single-time $Z$-basis configuration probabilities are completely blind to off-diagonal density-matrix phases ($\|\Delta p_Z\|_2=0$ under $\rho_{01}\mapsto e^{i\phi}\rho_{01}$). Defining the rank-1 tetrahedral projectors $\Pi_a = 2E_a = \frac{1}{2}(I+\vec{m}_a\cdot\vec{\sigma})$, an informationally complete $K_4$ SIC-POVM continuation reconstructs the full qubit state via the exact dual frame $\rho = \sum_{a=1}^4 p(a)(3\Pi_a - I_2)$ to Frobenius error $5.56\times 10^{-16}$. By contrast, physical record formation via the CPTP L\"uders channel $K_a = \sqrt{E_a} = \Pi_a/\sqrt{2}$ strictly reduces purity and contracts the Bloch vector by an exact factor $1/3$ ($\vec{r}_{\mathrm{after}}=\vec{r}/3$), cleanly instantiating the \texttt{TD-II} separation between \texttt{BodyPacket}, \texttt{SharedReadoutPacket}, and \texttt{ExperimentContract}~\cite{TauCorePapers}.
 
 \begin{figure}[t]
   \centering
@@ -149,7 +171,7 @@ Following Doukas~\cite{Doukas2026}, single-time $Z$-basis configuration probabil
 
 \section{Epistemic Claim Ledger}
 
-Table~\ref{tab:ledger} records the strict epistemic status of Claims~\texttt{C38} and \texttt{C39}. All results are reproducible from the standalone scripts in this repository with \texttt{NATURE\_LEVEL\_CLOSURE = false}.
+Table~\ref{tab:ledger} records the strict epistemic status of Claims~\texttt{C38} and \texttt{C39} with {\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}.
 
 \begin{table}[h]
 \centering
@@ -160,23 +182,27 @@ Table~\ref{tab:ledger} records the strict epistemic status of Claims~\texttt{C38
 \toprule
 Claim / Component & Tier & Quantitative Scope \\
 \midrule
-$K_4$ SIC-POVM $p_{\mathrm{crit}}=1/3$ & \texttt{PROVEN} ($d=2$) & $s_3(\tilde{C})\le 2/9$ (opt.\ $0.2216$); split-$\sigma_z$ falsifies $\|\tilde{C}\|_F^2$ \\
-3A finite-sample $N_{\min}(p)$ & \texttt{PROVEN} ($d=2$) & Bias-corrected $8{,}864$ ($p=20\%$, $3\sigma$); MC $95.3\%$ \\
+$K_4$ SIC-POVM $p_{\mathrm{crit}}=1/3$ & \texttt{PROVEN} ($d=2$) & Exact $O(n)$ proof $\lambda_3\le 2/9$ ($\vec{r}=\vec{s}=0$); split-$\sigma_z$ falsifies $\|\tilde{C}\|_F^2$ \\
+3A finite-sample $N_{\min}(p)$ & \texttt{VERIFIED (MC)} ($d=2$) & Bias-corrected $8{,}864$ ($p=20\%$, $3\sigma$); MC $95.30\%$ \\
 $D_4$/FCC $\alpha>4$ stability & \texttt{PROVEN} / \texttt{NO-GO} & Free-hopping macroscopic cone; interacting $D=3$ requires $\alpha>7$ \\
-Isolated 4-site $K_4$ decoherence & \texttt{PROVEN NO-GO} & Exact rational $S_4$ floor $M_P(100)=3/64=0.046875$ \\
-3B $H_{K_4}+H_B+H_{\mathrm{int}}$ ($L\le 12$) & \texttt{PROVEN} & $O(1/T)$ floor ($T^{-0.87}$); $\mathcal{I}_3$ $117.8\times$; $\Delta_{\mathrm{Markov}}$ $0.29\%$ \\
+Isolated 4-site $H_{K_4}$ decoherence & \texttt{PROVEN NO-GO} & Exact rational $S_4$ floor $M_P(100)=3/64=0.046875$ \\
+3B $H_{K_4}+H_B+H_{\mathrm{int}}$ ($L\le 12$) & \texttt{VERIFIED (ED)} & $O(1/T)$ floor ($T^{-0.87}$); $\mathcal{I}_3$ $117.8\times$; $\Delta_{\mathrm{Markov}}$ $0.29\%$ \\
 Doukas $K_4$ phase vs.\ record & \texttt{PROVEN} & Dual-frame error $5.56\times 10^{-16}$; L\"uders contraction $1/3$ \\
 Emergent $3+1$D spacetime & \texttt{OPEN} & Not derived from lattice transport or spectral dephasing \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
+\section{Conclusion and Code/Data Availability}
+
+We have established a quantitative, four-gate audited bridge between the discrete $K_4$/$D_4$ readout and lattice architecture and four November 2026 quantum-foundations results. The finite-sample tetrahedral SIC-POVM protocol (\texttt{3A}) is directly testable in current $N=10^4$ two-qubit experiments, while the $D_4$/FCC $\alpha>4$ bound and $L=4\text{--}12$ spectral-dephasing analysis (\texttt{3B}) fix exact stability and thermodynamic-floor constraints for readout decoherence without overclaiming spacetime emergence. All scripts and JSON data outputs (\texttt{verify\_nov2026\_readout\_causality\_k4\_sicpovm\_audit.py} and \texttt{verify\_paper34\_3a\_finite\_sample\_and\_3b\_scaling\_audit.py}) are publicly archived in the Tau Core Paper~34 repository and Zenodo (\texttt{10.5281/zenodo.24724134}).
+
 \begin{thebibliography}{9}
 \bibitem{Rout2026} S.~Rout, P.~Horodecki, and S.~S.~Bhattacharya, \emph{Robust Certification of Non-projective Qubit Measurements without Inputs}, \texttt{arXiv:2611.33559} (2026).
 \bibitem{LiLemm2026} H.~Li and M.~Lemm, \emph{Emergent Causality of Macroscopic Transport and Equilibration in Long-Range Quantum Systems}, \texttt{arXiv:2611.27650} (2026).
 \bibitem{Gu2026} J.~Gu, \emph{Decoherent Histories from Local Spectral Dephasing in Quantum Many-Body Systems}, \texttt{arXiv:2611.33888} (2026).
 \bibitem{Doukas2026} J.~Doukas, \emph{Phase Information and Measurement in the Stochastic--Quantum Correspondence}, \texttt{arXiv:2611.32578} (2026).
-\bibitem{TauCorePapers} Tau Core Research Program, \emph{Paper~17 (Readout Covariance)}, \emph{Paper~22 (Finite $K_4$ Algebra \& Uhlmann--Petz Readout)}, \emph{Paper~33 ($D_4$ 24-Cell Null-Cone Bridge)}, and \emph{TD-II (Body--Readout Companion)} (2026).
+\bibitem{TauCorePapers} J.~Olcs\'ak, Tau Core Research Program: \emph{Paper~17 (Readout Covariance)}, \emph{Paper~22 (Finite $K_4$ Algebra \& Uhlmann--Petz Readout, Zenodo 10.5281/zenodo.24634012)}, \emph{Paper~33 ($D_4$ 24-Cell Null-Cone Bridge, Zenodo 10.5281/zenodo.24633955)}, and \emph{TD-II (Body--Readout Companion)} (2026).
 \end{thebibliography}
 
 \end{document}
