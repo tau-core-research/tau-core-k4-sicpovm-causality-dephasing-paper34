@@ -1,0 +1,35 @@
+{
+  "title": "Tau Core Paper 34: Input-Free K4 Tetrahedral SIC-POVM Certification, D4 Long-Range Light-Cone Stability, and Local Spectral Dephasing (v1.0.0)",
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-01",
+  "creators": [
+    {
+      "name": "Olcsak, Jozsef",
+      "orcid": "0009-0003-7311-6522",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Self-contained, four-gate hostile-referee-audited bilingual (EN + HU) synthesis connecting the discrete K4 / D4 (24-cell) architecture of the Tau Core program (Papers 17, 22, 33, and TD-II) to four November 2026 quantum-foundations and causality preprints (arXiv:2611.33559, arXiv:2611.27650, arXiv:2611.33888, arXiv:2611.32578), establishing Claims C38 and C39 under strict epistemic tier separation (NATURE_LEVEL_CLOSURE = false). Includes: (I) Pillar 1 & Extension 3A: exact SymPy Bloch contraction radii via the 6 edges of K4 (p_crit = 1/3 = 33.33% white noise under d=2), split-sigma_z projective counterexample falsifying Frobenius norm, rank-sensitive singular-value witnesses (s_3 <= 2/9), and bias-corrected finite-sample 3-sigma shot budgets (N_min = 1,849 at p=5%, 8,864 at p=20%, 22,279 at p=25%, verified by 2,000-trial Monte Carlo); (II) Pillar 2: exact alpha > 4 macroscopic free-hopping light-cone stability bound on Paper 33's 3D FCC (D4 spatial slice) lattice; and (III) Pillar 3 & Extension 3B: PROVEN NO-GO isolated 4-site K4 rational spectral floor M_P(100) = 3/64 vs. strictly unaltered H_{K4} + H_B + H_int bath scaling across L = 4..12 (d = 16..4,096) proving the finite O(1/T) thermodynamic floor (M_P ~ T^-0.87, h_P ~ T^-0.88 at L=12), 117.8x suppression of 3-time quantum interference, 24.8x Markov-defect suppression (7.08% -> 0.29%), and Doukas K4 active-continuation phase reconstruction (5.56e-16) vs. exact 1/3 Luders Bloch contraction. Includes EN/HU LaTeX/PDF manuscripts (0 Overfull / 0 Undefined), bilingual figures, JSON audit outputs, and deterministic verification scripts (python3 -W error -B, rc = 0).",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "quantum foundations",
+    "SIC-POVM",
+    "non-projective measurement certification",
+    "finite-sample quantum statistics",
+    "Lieb-Robinson bound",
+    "D4 24-cell lattice",
+    "decoherent histories",
+    "local spectral dephasing",
+    "Tau Core"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tau-core-research/tau-core-k4-sicpovm-causality-dephasing-paper34/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
