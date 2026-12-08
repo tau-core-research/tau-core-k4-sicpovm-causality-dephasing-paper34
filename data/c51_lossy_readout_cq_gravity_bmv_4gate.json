@@ -1,0 +1,196 @@
+{
+  "gate1_literature_benchmarks": {
+    "bmv_prl2017": {
+      "d_m": 0.00045,
+      "d_min_m": 0.0002,
+      "delta_phi_ent_rad": 0.31393449257516814,
+      "dx_m": 0.00025,
+      "m_kg": 1e-14,
+      "phi_LL_rad": 0.3516066316841885,
+      "phi_LR_rad": 0.22603283465412116,
+      "phi_RL_rad": 0.791114921289424,
+      "tau_s": 2.5
+    },
+    "donadi_dp_natphys2021": {
+      "R0_lower_bound_m": 5.4e-11,
+      "R0_nuclear_m": 1e-15,
+      "nuclear_heating_excess_factor": 157464000000000.0
+    },
+    "fein_natphys2019": {
+      "coherence_time_s": 0.0076,
+      "formula": "C707 H260 F908 N16 S53 Zn4",
+      "mass_amu": 28188.853000000003,
+      "mass_kg": 4.6808691649144615e-23,
+      "sum_mi2_amu2": 504690.931003,
+      "visibility_floor": 0.1
+    },
+    "lpf_prl2018": {
+      "cube_side_m": 0.046,
+      "differential_asd_min_m_s2_rthz": 1.74e-15,
+      "differential_asd_ref_m_s2_rthz": 5.2e-15,
+      "vol_equiv_radius_m": 0.028536122581372406
+    },
+    "westphal_nature2021": {
+      "apparent_sphere_density_kg_m3": 19546.589977228672,
+      "mass_kg": 9.21e-05,
+      "radius_m": 0.00104
+    }
+  },
+  "gate2_sympy_derivations": {
+    "D0_exact_expr": "c**2*sig2",
+    "D1_exact_expr": "-2*c*sig2",
+    "D2_exact_expr": "sig2",
+    "DP_U0_exact": "G*m**2/(sqrt(pi)*R_0)",
+    "DP_heating_rate_exact": "G*hbar*m/(4*sqrt(pi)*R_0**3)",
+    "accel_noise_1axis_gaussian_var_exact": "4*sqrt(pi)*D_2*G**2/(3*R*tau)",
+    "accel_noise_1axis_hardsphere_var_exact": "8*pi*D_2*G**2/(5*R*tau)",
+    "accel_noise_3d_trace_gaussian_var_exact": "4*sqrt(pi)*D_2*G**2/(R*tau)",
+    "accel_noise_3d_trace_hardsphere_var_exact": "24*pi*D_2*G**2/(5*R*tau)",
+    "accel_noise_hardsphere_to_gaussian_ratio": 2.1269446210866194,
+    "bmv_det_TB_rephasing_invariant": "-sin((phi_RL + phi_LR - phi_LL - phi_RR)/2)^4 / 16",
+    "bmv_qnd_TB_charpoly_at_dphi_pi_over_2": "(V_Q**4 - 8*V_Q**2*lambda + 16*lambda**2 - 8*lambda + 1)*(V_Q**4 + 8*V_Q**2*lambda - 4*V_Q**2 + 16*lambda**2 - 8*lambda + 1)/256",
+    "bmv_qnd_TB_det_at_dphi_pi_over_2": "(V_Q**4 + 1)*(V_Q**4 - 4*V_Q**2 + 1)/256",
+    "bmv_qnd_witness_W": "-2*V_Q*sin(Delta_phi/2)",
+    "bmv_werner_pcrit_max_entangled": 0.6666666666666666,
+    "cq_identity": "4 * D2 * D0 - D1^2 == 0 (minimal Gaussian); >= 0 (general mixture)",
+    "cs_mixture_gap_expr": "4*s1*s2*w1*w2*(c1 - c2)**2",
+    "gaussian_rho_l2_convention": "m**2/(8*pi**(3/2)*R_0**3)"
+  },
+  "gate3_limits_and_tau_confrontation": {
+    "acceleration_noise_upper_bounds": {
+      "kibble_mass_1kg_1e_8_asd": {
+        "D2_upper_gauss_kg2_s_mm3": 223.22495392766766,
+        "D2_upper_hardsphere_kg2_s_mm3": 104.95099482826491,
+        "R_equiv_m": 0.047,
+        "asd_1axis_m_s2_rthz": 1e-08,
+        "n_test_masses_diff": 1,
+        "note": "Single-axis 1 kg static/low-freq reference (~1e-9 g Hz^-1/2)"
+      },
+      "lpf_prl2018_asd_1p74e_15": {
+        "D2_upper_gauss_kg2_s_mm3": 2.051673962319364e-12,
+        "D2_upper_hardsphere_kg2_s_mm3": 9.646108986472808e-13,
+        "R_equiv_m": 0.028536122581372406,
+        "asd_1axis_m_s2_rthz": 1.74e-15,
+        "n_test_masses_diff": 2,
+        "note": "LPF best mHz differential 2-mass ASD floor (1.74e-15 m s^-2 Hz^-1/2)"
+      },
+      "lpf_prl2018_asd_5p2e_15": {
+        "D2_upper_gauss_kg2_s_mm3": 1.8323841967603254e-11,
+        "D2_upper_hardsphere_kg2_s_mm3": 8.615100640580816e-12,
+        "R_equiv_m": 0.028536122581372406,
+        "asd_1axis_m_s2_rthz": 5.2e-15,
+        "n_test_masses_diff": 2,
+        "note": "LPF PRL 120, 061101 (2018) differential 2-mass ASD (5.2e-15 m s^-2 Hz^-1/2)"
+      },
+      "torsion_balance_1e_12_asd": {
+        "D2_upper_gauss_kg2_s_mm3": 2.3747335524219953e-07,
+        "D2_upper_hardsphere_kg2_s_mm3": 1.1164999449815411e-07,
+        "R_equiv_m": 0.005,
+        "asd_1axis_m_s2_rthz": 1e-12,
+        "n_test_masses_diff": 1,
+        "note": "Single-axis sub-cm torsion pendulum reference ASD"
+      },
+      "westphal_mg_sphere_ref_1e_11_asd": {
+        "D2_upper_gauss_kg2_s_mm3": 4.93944578903775e-06,
+        "D2_upper_hardsphere_kg2_s_mm3": 2.3223198855616055e-06,
+        "R_equiv_m": 0.00104,
+        "asd_1axis_m_s2_rthz": 1e-11,
+        "n_test_masses_diff": 1,
+        "note": "Single-axis m s^-2 Hz^-1/2 reference scale (~92 mg Au sphere)"
+      }
+    },
+    "bmv_lossy_readout_thresholds": {
+      "bell_maximal_pi": {
+        "delta_phi_rad": 3.141592653589793,
+        "global_werner_p_crit_PPT": 0.6666666666666665,
+        "local_qubit_depolarizing_q_crit_PPT": 0.4226497308103744,
+        "midflight_K4_Luders_breaks_entanglement": true,
+        "midflight_K4_Luders_collapse_qloc": 0.6666666666666666,
+        "pure_W_YZ_ZY": 2.0,
+        "pure_concurrence": 1.0,
+        "qnd_VQ_crit_PPT": 0.41421356237309503,
+        "qnd_VQ_crit_W_witness": 0.5,
+        "qnd_eta_crit_NE16_rad": 0.1644412103177065,
+        "qnd_eta_crit_NE1_rad": 0.5718588702012103,
+        "terminal_K4_POVM_exceeds_paper34_nonproj_pcrit_1_3": true,
+        "terminal_K4_POVM_noise_threshold_max_allowable_p": 0.4226497308103744
+      },
+      "bmv_prl2017_0p314rad": {
+        "delta_phi_rad": 0.31393449257516814,
+        "global_werner_p_crit_PPT": 0.23818051697914872,
+        "local_qubit_depolarizing_q_crit_PPT": 0.12717729004061146,
+        "midflight_K4_Luders_breaks_entanglement": true,
+        "midflight_K4_Luders_collapse_qloc": 0.6666666666666666,
+        "pure_W_YZ_ZY": 0.31264692264719873,
+        "pure_concurrence": 0.15632346132359937,
+        "qnd_VQ_crit_PPT": 0.8558213033025834,
+        "qnd_VQ_crit_W_witness": null,
+        "qnd_eta_crit_NE16_rad": 0.06963954678497689,
+        "qnd_eta_crit_NE1_rad": 0.2718299031245635,
+        "terminal_K4_POVM_exceeds_paper34_nonproj_pcrit_1_3": false,
+        "terminal_K4_POVM_noise_threshold_max_allowable_p": 0.12717729004061146
+      },
+      "quarter_turn_pi_over_2": {
+        "delta_phi_rad": 1.5707963267948966,
+        "global_werner_p_crit_PPT": 0.5857864376269051,
+        "local_qubit_depolarizing_q_crit_PPT": 0.3564057470944174,
+        "midflight_K4_Luders_breaks_entanglement": true,
+        "midflight_K4_Luders_collapse_qloc": 0.6666666666666666,
+        "pure_W_YZ_ZY": 1.414213562373095,
+        "pure_concurrence": 0.7071067811865475,
+        "qnd_VQ_crit_PPT": 0.5176380902050415,
+        "qnd_VQ_crit_W_witness": 0.7071067811865477,
+        "qnd_eta_crit_NE16_rad": 0.14246660142435535,
+        "qnd_eta_crit_NE1_rad": 0.5133541100564061,
+        "terminal_K4_POVM_exceeds_paper34_nonproj_pcrit_1_3": true,
+        "terminal_K4_POVM_noise_threshold_max_allowable_p": 0.3564057470944174
+      }
+    },
+    "oppenheim_cq_smearing_lower_bounds": {
+      "atomic_1A_exact_fein_stoich": {
+        "D0_upper_gauss_m3_kgm2_sm1": 9.698246016870904e+21,
+        "D2_lower_gauss_kg2_s_mm3": 2.577785710582143e-23,
+        "D2_lower_hardsphere_kg2_s_mm3": 2.741403725718319e-22,
+        "r_smear_m": 1e-10
+      },
+      "nuclear_0p85fm_gauss_R0": {
+        "D0_upper_gauss_m3_kgm2_sm1": 106634581.73593499,
+        "D2_lower_gauss_kg2_s_mm3": 2.344455203276256e-09,
+        "D2_lower_hardsphere_kg2_s_mm3": 2.493263191993485e-08,
+        "r_smear_m": 8.5e-16
+      },
+      "proton_compton_0p21fm_gauss_R0": {
+        "D0_upper_gauss_m3_kgm2_sm1": 1650670.4394205315,
+        "D2_lower_gauss_kg2_s_mm3": 1.5145361183529923e-07,
+        "D2_lower_hardsphere_kg2_s_mm3": 1.6106672251861523e-06,
+        "r_smear_m": 2.1183921597179255e-16
+      },
+      "tau_ell_star_1p4e_34m_nucleon_mass": {
+        "D0_upper_gauss_m3_kgm2_sm1": 4.799683805671381e-49,
+        "D2_lower_gauss_kg2_s_mm3": 5.2086764487401466e+47,
+        "D2_lower_hardsphere_kg2_s_mm3": 5.539283177814204e+48,
+        "r_smear_m": 1.4034289956009619e-34
+      }
+    },
+    "proven_nogo_tau_ell_star_local_cq": {
+      "cq_excess_over_lpf_best_upper": 5.399769436613787e+59,
+      "cq_excess_over_torsion_upper": 4.6651828978157814e+54,
+      "cq_ultralocal_D2_lower_gauss_kg2_s_mm3": 5.2086764487401466e+47,
+      "dp_donadi_heating_excess_ratio": 5.696524169116054e+70,
+      "ell_star_m": 1.4034289956009619e-34
+    },
+    "squeezed_window_summary": {
+      "atomic_1A_gauss_open_orders_below_lpf_best": 10.573105352546648,
+      "nuclear_0p85fm_gauss_vs_lpf_1p74_upper_ratio": 2430.4672553088462,
+      "nuclear_0p85fm_gauss_vs_lpf_5p2_upper_ratio": 272.1332345478203,
+      "nuclear_0p85fm_gauss_vs_torsion_upper_ratio": 0.020998256326067413,
+      "nuclear_0p85fm_hardsphere_vs_lpf_1p74_upper_ratio": 25847.34627703155
+    }
+  },
+  "nature_level_closure": false,
+  "status": "PASS",
+  "tau_core_scales_si": {
+    "ell_Planck_m": 1.61625502392855e-35,
+    "ell_tau_star_m": 1.4034289956009619e-34
+  }
+}

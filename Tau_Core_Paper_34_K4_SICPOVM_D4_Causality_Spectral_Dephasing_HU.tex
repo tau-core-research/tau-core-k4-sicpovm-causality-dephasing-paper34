@@ -24,29 +24,30 @@
 \newtheorem{tetel}{Tétel}
 \newtheorem{allitas}{Állítás}
 
-\title{\textbf{Tau Core Paper 34: Bemenet-nélküli $K_4$ tetraéderes SIC-POVM tanúsítás, $D_4$ hosszú hatótávolságú fénykúp-stabilitás és lokális spektrális dekoherencia}\\[4pt]
-\large \emph{Véges mintaszámú statisztikai korlátok (3A), $L=4\text{--}12$ fürdőskálázás (3B) és episztemikus audit (\texttt{C38--C39})}}
+\title{\textbf{Tau Core Paper 34: Bemenet-nélküli $K_4$ tetraéderes SIC-POVM tanúsítás, $D_4$ hosszú hatótávolságú fénykúp-stabilitás, lokális spektrális dekoherencia és veszteséges gravitációs kiolvasás}\\[4pt]
+\large \emph{Véges mintaszámú korlátok (3A), $L=4\text{--}12$ skálázás (3B), CQ/IR-határok (\texttt{C51--C52}) és mikroszkopikus $K_4$/$D_4$/Starobinsky levezetés (\texttt{C53})}}
 \author{Olcsák József\\
-\small Független kutató \quad (\texttt{ORCID: 0009-0003-7311-6522})}
-\date{2026.\ december 1. \quad (\texttt{v1.1.0} — Gate-4 és kézirat-bírálói javítás)}
+\small Független kutató $\cdot$ \href{https://orcid.org/0009-0003-7311-6522}{ORCID: 0009-0003-7311-6522} $\cdot$ E-mail: \href{mailto:jolcsak@gmail.com}{jolcsak@gmail.com}}
+\date{2026.\ december 7. \quad (\texttt{v1.3.0} — Gate-4 Stage-A/B Auditált, \texttt{C51--C53})}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Önálló, négykapus (Gate-4) bírálaton átment szintézist mutatunk be, amely a Tau Core diszkrét $K_4$ / $D_4$ (24-cellás) architektúráját~\cite{TauCorePapers} négy 2026.\ novemberi kvantumalapozási és oksági preprinttel kapcsolja össze (\texttt{arXiv:2611.33559}, \texttt{2611.27650}, \texttt{2611.33888}, \texttt{2611.32578}), rögzítve a \texttt{C38} és \texttt{C39} állításokat szigorú episztemikus szintkülönbséggel (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
+Önálló, négykapus (Gate-4) bírálaton átment szintézist mutatunk be, amely a Tau Core diszkrét $K_4$ / $D_4$ (24-cellás) architektúráját~\cite{TauCorePapers} négy 2026.\ novemberi kvantumalapozási és oksági preprinttel kapcsolja össze (\texttt{arXiv:2611.33559}, \texttt{2611.27650}, \texttt{2611.33888}, \texttt{2611.32578}), rögzítve a \texttt{C38}, \texttt{C39} és \texttt{C51--C53} állításokat szigorú episztemikus szintkülönbséggel (\texttt{NATURE\_LEVEL\_CLOSURE = false}).
 \textbf{(I) 1.\ pillér és 3A kiterjesztés:} Qubit dimenziókorlát ($d=2$) mellett a $K_4$ 6 éléből felépített 4-kimenetű tetraéderes SIC-POVM ($\eta_{\mathrm{tetra}}=\sqrt{2/3}$) a közös-szülő kovarianciával telíti az egzakt bemenet-nélküli nem-projektív fehérzaj-küszöböt ($p_{\mathrm{crit}}=1/3=33{,}33\%$; Trine $1/4=25\%$) a kétqubites Werner-szinguletten. Projektív szétosztott $\sigma_z$ ellenpéldával cáfoljuk a Frobenius-norma alkalmazhatóságát ($\|\tilde{C}\|_F^2=1{,}0>1/3$), zárt alakú $O(n)$ ortogonális kiegészítéssel analitikusan bebizonyítjuk a rang-érzékeny szinguláris-érték korlátokat ($s_3(\tilde{C})\le 2/9$ tetraéderesre, $s_2(\tilde{C})\le 3/8$ Trine-ra; általános $\vec{r},\vec{s}\neq 0$ állapotokon is ellenőrizve), és megoldjuk a véges mintaszámú tanúsítás kérdését: az $S_4$-szimmetrikus Werner-határon ($p=1/3$) fellépő $O(1/\sqrt{N})$ lefelé irányuló sajátérték-taszítási torzítást ($-1{,}3267/\sqrt{N}$) és az elfajulás-feloldó nullhipotézis-perturbációkat is auditálva a $95\%$-os erejű $3\sigma$ tanúsításhoz $N_{\min}=1\,849$ ($p=5\%$), $8\,864$ ($p=20\%$) és $22\,279$ ($p=25\%$) mérés szükséges, így szabványos $N=10^4$-es fotonikus vagy szupravezető kísérletekben közvetlenül tesztelhető ($97{,}1\%$-os erő $p=20\%$-nál).
 \textbf{(II) 2.\ pillér:} A $D_4$ 24-cellás rácsának 3D FCC térszeletén ($24=6_{\mathrm{fut}}+6_{\mathrm{past}}+12_{\mathrm{space}}+0_{\mathrm{time}}$) a nem-alternáló $r^{-\alpha}$ szabad-ugrásos csatolások minden $\alpha>4$ esetén konvergens első momentumot és szigorúan lineáris makroszkopikus fénykúpot $d_{\mathrm{cone}}(t)\sim t$ adnak, míg $3<\alpha<4$-re divergens csoportsebesség és szuperballisztikus szivárgás lép fel (\texttt{PROVEN NO-GO}, $\alpha=4$ határeset; $v_g$ növekedés $R=6\to 14$: $1{,}624\times$ $\alpha=3{,}5$-nél vs.\ $0{,}9632\times$ $\alpha=4{,}5$-nél; 1D FFT kiegyenlítődés $t_{\mathrm{eq}}\sim L^{0{,}4989}\implies d_{\mathrm{cone}}\sim t^{2{,}0045}$, hiba $2{,}60\times 10^{-15}$).
 \textbf{(III) 3.\ pillér és 3B kiterjesztés:} Az izolált $S_4$-szimmetrikus 4-csomópontos $H_{K_4}$ kvantum-spincella ($d=16$) egzakt racionális padlón marad ($M_P(100)=3/64=0{,}046875$, \texttt{PROVEN NO-GO} az öndekoherencia ellen). Az érintetlen $H_{K_4}$ magot rögzített $H_{\mathrm{int}}$ határcsatolással kaotikus fürdőhöz kapcsolva $L\in\{4,6,8,10,12\}$ ($d=16\text{--}4\,096$) mellett két rezsim válik szét: a rögzített $T=100$-as $M_P(100)$ és $h_P(100)$ véges $O(1/T)$ termodinamikai padlóhoz konvergál (páronkénti $M_P$-meredekségek $0{,}729\to 0{,}374\to 0{,}151$, $L=12$-nél $M_P(T)\propto T^{-0{,}87}$, $h_P(T)\propto T^{-0{,}88}$), míg a 3-idejű kvantuminterferencia $\mathcal{I}_3(100)$ $117{,}8\times$-esen elnyomódik és a 3-idejű Markov-hiba $7{,}08\%$-ról ($L=4$) $0{,}29\%$-ra ($L=12$) csökken véges-méretű ingadozásokkal. A $K_4$ aktív folytatás $5{,}56\times 10^{-16}$ hibával visszaállítja a sűrűségmátrix fázisát, élesen elválasztva azt a fizikai L\"uders-rekordképzéstől (egzakt $1/3$-os Bloch-kontrakció).
+\textbf{(IV) Gravitációs és kozmikus/IR veszteséges kiolvasási auditok (\texttt{C51--C53}):} A kvantumgravitáció ,,veszteséges terminális vegyes kiolvasás'' értelmezését (\texttt{C51}) egzakt Oppenheim--Di\'osi klasszikus--kvantum (CQ) pozitivitási ($4 D_2 D_0 \ge D_1^2$) és Bose--Marletto--Vedral (BMV) összefonódási korlátokkal ütköztetve három \texttt{PROVEN NO-GO} kizárás adódik ($\ell_*=1{,}4034\times 10^{-34}\;\mathrm{m}$ $5{,}70\times 10^{70}\times$ Donadi Ge és $5{,}40\times 10^{59}\times$ LPF; $R_0=0{,}85\;\mathrm{fm}$ $2\,430{,}5\times$ LPF; közbülső $K_4$ L\"uders $q_{\mathrm{loc}}=2/3$), két túlélő rezsimmel (I.\ $R_0\gtrsim 1\;\text{\AA}$, $C=0$ vs.\ II.\ koherens közvetítő + terminális zaj $q_{\mathrm{loc}}<0{,}1272$ $\Delta\phi=0{,}3139\;\mathrm{rad}$-nál). Kozmikus/IR skálákon (\texttt{C52}) a \texttt{NANOGrav 15-yr} ($\tau_c\lesssim 3{,}60\times 10^7$--$1{,}39\times 10^8\;\mbox{év}$) és a \texttt{PSR J0737-3039} ($22{,}5\times$ $2\sigma$) minden $\tau_c$-re kizárja a sztochasztikus $a_0$ diffúziót, a \texttt{Perlman 2015} / \texttt{LIGO O3} ($322{,}5\times$) az $\ell_*$-habzajt, az \texttt{IceCube 2024} ($6{,}08\times 10^{11}\times$) a $d=5$ neutrínó-dekoherenciát, nyitva hagyva a $W(F_4)$-védett $d=8$ ($1{,}90\;\mathrm{PeV}$ $1\;\mathrm{Gpc}$-en) neutrínó- és az UV-konvergens \texttt{Starobinsky} ($p=2$, $\delta_k=1{,}62\times 10^{57}$, $\Delta P_\zeta/P_{\zeta,0}=2{,}63\times 10^{-10}$) ablakot. Végül a \texttt{C53} közvetlenül a Tau Core mikroszkopikus egyenleteiből vezeti le e csatornákat: élesítetlen $K_4$ $\to$ GKSL ($q_{\mathrm{loc}}(\eta)=\frac{2}{3}(1-\sqrt{1-\eta^2})$, BMV-átlapolás $\Delta\phi_{\mathrm{overlap}}=0{,}9769\;\mathrm{rad}$ felett), az $L=8$-as fürdő TCL2 Redfield egyezése, Weyl-invariáns SM nyomanomália ($S_{\mathrm{vN}}=56{,}31$--$60{,}91$, $\Delta P/P_0\le 7{,}12\times 10^{-15}$), és $D_4$ $W(F_4)$ vs.\ lorentzi $d=6/8$ diszperzió ($E_{\mathrm{QG},2}^{[100]}=3{,}44\times 10^{18}\;\mathrm{GeV} > 3{,}4\times 10^6\times$ \texttt{LHAASO}; anizotrópia $8{,}44\times 10^{18}\;\mathrm{GeV}$).
 \end{abstract}
 
 \section{Bevezetés és episztemikus keret}
 
 A Tau Core program~\cite{TauCorePapers} egyik alapvető célja, hogy diszkrét $K_4$ / $D_4$ (24-cellás) pregeometrikus vázát operatív kvantumméréssel, makroszkopikus oksággal és kváziklasszikus rekordképzéssel kösse össze, ellenőrizetlen ontológiai posztulátumok nélkül. Négy 2026.\ novemberi preprint pontosan e területeken hozott egzakt eredményeket: bemenet-nélküli nem-projektív POVM-tanúsítás~\cite{Rout2026}, hosszú hatótávolságú kvantumrendszerek emergens oksága~\cite{LiLemm2026}, lokális spektrális dekoherenciából adódó dekoherens történetek~\cite{Gu2026}, valamint fázisrekonstrukció a sztochasztikus--kvantum megfeleltetésben~\cite{Doukas2026}.
 
-Kvalitatív analógiák helyett két teljes mértékben reprodukálható, Gate-4 ellenséges bírálaton átment szkriptet futtattunk ({\small\texttt{verify\_\allowbreak nov2026\_\allowbreak readout\_\allowbreak causality\_\allowbreak k4\_\allowbreak sicpovm\_\allowbreak audit.py}} és {\small\texttt{verify\_\allowbreak paper34\_\allowbreak 3a\_\allowbreak finite\_\allowbreak sample\_\allowbreak and\_\allowbreak 3b\_\allowbreak scaling\_\allowbreak audit.py}}, mindkettő \texttt{python3 -W error -B} alatt \texttt{rc = 0}). Mindvégig szigorúan elkülönítjük a \texttt{PROVEN}, \texttt{VERIFIED}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL} és \texttt{OPEN} szinteket ({\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}): sem a $3+1$D téridő teljes emergenciáját, sem a Markov-blanket invarianciát nem állítjuk bizonyítottnak.
+Kvalitatív analógiák helyett öt reprodukálható, Gate-4 bírálaton átment szkriptet futtattunk a \texttt{scripts/} könyvtárban a \texttt{C38}, \texttt{C39} és \texttt{C51--C53} állításokhoz (listázva a 6.\ fejezetben; mindegyik \texttt{python3 -W error -B} alatt \texttt{rc = 0}). Mindvégig szigorúan elkülönítjük a \texttt{PROVEN}, \texttt{VERIFIED}, \texttt{PROVEN NO-GO}, \texttt{CONDITIONAL} és \texttt{OPEN} szinteket ({\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}): sem a $3+1$D téridő teljes emergenciáját, sem a Markov-blanket invarianciát nem állítjuk bizonyítottnak.
 
-A cikk felépítése: a 2.\ fejezet tárgyalja a $d=2$ tetraéderes SIC-POVM kovariancia-tanút, a Frobenius-ellenpéldát és a véges mintaszámú korlátokat (\texttt{3A}); a 3.\ fejezet vezeti le a $D_4$/FCC térrács $\alpha > 4$ fénykúp-stabilitási feltételét; a 4.\ fejezet elemzi az $L=4\text{--}12$ spektrális dekoherenciát (\texttt{3B}) és a fázisrekonstrukció vs.\ rekordképzés elválasztását; az 5--6.\ fejezet pedig az episztemikus főkönyvet, a következtetéseket és a kód-elérhetőséget foglalja össze.
+A cikk felépítése: a 2.\ fejezet tárgyalja a $d=2$ tetraéderes SIC-POVM kovariancia-tanút, a Frobenius-ellenpéldát és a véges mintaszámú korlátokat (\texttt{3A}); a 3.\ fejezet vezeti le a $D_4$/FCC térrács $\alpha > 4$ fénykúp-stabilitási feltételét; a 4.\ fejezet elemzi az $L=4\text{--}12$ spektrális dekoherenciát (\texttt{3B}), a fázisrekonstrukció vs.\ rekordképzés elválasztását és a mikro-/kozmikus/mikroszkopikus veszteséges kiolvasási határokat (\texttt{C51--C53}); az 5--6.\ fejezet pedig az episztemikus főkönyvet, a következtetéseket és a kód-elérhetőséget foglalja össze.
 
 \section{1.\ pillér és 3A kiterjesztés: Bemenet-nélküli $K_4$ SIC-POVM tanúsítás}
 
@@ -164,7 +165,7 @@ A \ref{tab:3b-hu}.\ táblázat és a \ref{fig:3a3b-hu}.\ ábra három éles fizi
 \end{enumerate}
 
 \subsection{Doukas aktív folytatás vs.\ fizikai rekordképzés (\texttt{TD-II} híd)}
-Doukas~\cite{Doukas2026} formalizmusát a $K_4$ SIC-POVM-re alkalmazva: az egyszeri $Z$-bázisú konfigurációs valószínűségek teljesen vakok a nemdiagonális fázisokra ($\|\Delta p_Z\|_2=0$ a $\rho_{01}\mapsto e^{i\phi}\rho_{01}$ transzformáció alatt). A rang-1 tetraéderes projektorokat $\Pi_a = 2E_a = \frac{1}{2}(I+\vec{m}_a\cdot\vec{\sigma})$-ként definiálva a $K_4$ aktív folytatás a $\rho = \sum_{a=1}^4 p(a)(3\Pi_a - I_2)$ duális kerettel $5{,}56\times 10^{-16}$ Frobenius-hibával pontosan rekonstruálja a teljes állapotot. Ezzel szemben a fizikai CPTP L\"uders-rekordképzés ($K_a = \sqrt{E_a} = \Pi_a/\sqrt{2}$) szigorúan csökkenti a tisztaságot és pontosan $1/3$-ára húzza össze a Bloch-vektort ($\vec{r}_{\mathrm{után}}=\vec{r}/3$), pontosan megvalósítva a \texttt{TD-II} \texttt{BodyPacket} $\to$ \texttt{Shared\allowbreak Readout\allowbreak Packet} $\to$ \texttt{Experiment\allowbreak Contract} rétegződését~\cite{TauCorePapers}.
+Doukas~\cite{Doukas2026} formalizmusát a $K_4$ SIC-POVM-re alkalmazva: az egyszeri $Z$-bázisú konfigurációs valószínűségek teljesen vakok a nemdiagonális fázisokra ($\|\Delta p_Z\|_2=0$ a $\rho_{01}\mapsto e^{i\phi}\rho_{01}$ transzformáció alatt). A rang-1 tetraéderes projektorokat $\Pi_a = 2E_a = \frac{1}{2}(I+\vec{m}_a\cdot\vec{\sigma})$-ként definiálva a $K_4$ aktív folytatás a $\rho = \sum_{a=1}^4 p(a)(3\Pi_a - I_2)$ duális kerettel $5{,}56\times 10^{-16}$ Frobenius-hibával pontosan rekonstruálja a teljes állapotot. Ezzel szemben a fizikai CPTP L\"uders-rekordképzés ($K_a = \sqrt{E_a} = \Pi_a/\sqrt{2}$) szigorúan csökkenti a tisztaságot és pontosan $1/3$-ára húzza össze a Bloch-vektort ($\vec{r}_{\text{ut\'an}}=\vec{r}/3$), pontosan megvalósítva a \texttt{TD-II} \texttt{BodyPacket} $\to$ \texttt{Shared\allowbreak Readout\allowbreak Packet} $\to$ \texttt{Experiment\allowbreak Contract} rétegződését~\cite{TauCorePapers}.
 
 \begin{figure}[t]
   \centering
@@ -173,13 +174,94 @@ Doukas~\cite{Doukas2026} formalizmusát a $K_4$ SIC-POVM-re alkalmazva: az egysz
   \label{fig:3a3b-hu}
 \end{figure}
 
-\section{Episztemikus állítás-főkönyv}
+\subsection{Gravitációs veszteséges kiolvasási következmények (\texttt{C51}): Oppenheim--Di\'osi CQ-korlátok és BMV-összefonódási küszöbök}
+\label{subsec:c51-hu}
+A 4.2.\ alfejezet eredményeiből közvetlen gravitációs kérdés adódik: ha egy klasszikalizált téridő-csatorna ,,veszteséges terminális vegyes kiolvasásként'' viselkedik (sztochasztikus visszacsatolással és spontán dekoherenciával vs.\ pusztán terminális megfigyelői zajjal), mely rezsimek maradnak életben a kvantummechanikai pozitivitási és kísérleti korlátok között? A {\small\texttt{verify\_\allowbreak c51\_\allowbreak lossy\_\allowbreak readout\_\allowbreak cq\_\allowbreak gravity\_\allowbreak bmv\_\allowbreak 4gate.py}} audit két egzakt \texttt{SymPy} tételt (\texttt{PROVEN}), három \texttt{PROVEN NO-GO} kizárást és két hamisítható túlélő rezsimet igazol (\texttt{CONDITIONAL} / \texttt{OPEN}).
 
-A \ref{tab:ledger-hu}.\ táblázat foglalja össze a \texttt{C38--C39} állítások szigorú episztemikus státuszát ({\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}).
+\begin{allitas}[CQ-pozitivitás, szétkenési konvenciók és újrafázolás-invariáns BMV-korlátok (\texttt{C51})]
+Minden markovi klasszikus--kvantum (CQ) gravitációs mesteregyenletre, amely kielégíti a Kramers--Moyal / Kraus $4 D_2 D_0 \ge D_1^2$ pozitivitási korlátot (egyenlőség a minimális Gauss-csatornára, szigorúan pozitív $4 w_1 w_2 s_1 s_2 (c_1-c_2)^2 \ge 0$ többlet keverékekre)~\cite{Oppenheim2023}:
+\begin{enumerate}
+  \item Egységes Gauss-tömegsűrűség-szétkenés ($\rho(\vec{k}) = m e^{-k^2 R_0^2/2}$, $\int\rho^2 = m^2/(8\pi^{3/2} R_0^3)$) mellett a Di\'osi--Penrose önenergia és földalatti melegedési ráta $U_0 = G m^2/(\sqrt{\pi} R_0)$ és $\dot{E}_{\mathrm{DP}} = G\hbar m/(4\sqrt{\pi} R_0^3)$, míg a fehér $D_2$ gravitációs zaj izotróp egytengelyű gyorsulás-varianciája ($3\times$ kisebb a 3D nyomnál):
+  \begin{equation}
+    \mathrm{Var}(g_{1\text{-ax}}) = \frac{4\sqrt{\pi}}{3}\frac{G^2 D_2}{R\tau} \;\;(\text{Gauss}),
+    \qquad
+    \mathrm{Var}(g_{1\text{-ax}}) = \frac{8\pi}{5}\frac{G^2 D_2}{R\tau} \;\;(\text{kem\'enyg\"omb}),
+  \end{equation}
+  ahol a keménygömb/Gauss arány $r_{hg}=\frac{6\sqrt{\pi}}{5}=2{,}12694$, így az egyoldalú differenciális $S_{g,1\text{-ax}} = 2\tau\,\mathrm{Var}(g_{1\text{-ax}})$ sűrűségből a $\tau$ átlagolási idő egzaktul kiesik.
+  \item A Bose--Marletto--Vedral (BMV) kétqubites interferométerben~\cite{Bose2017,Marletto2017} a parciális transzponált determinánsa lokális újrafázolás-invariáns, $\det(\rho^{T_B}) = -\sin^4\!\bigl((\phi_{RL}+\phi_{LR}-\phi_{LL}-\phi_{RR})/2\bigr)/16$, a QND fáziszaj ($V_Q$) mellett pedig $\mathrm{Tr}[\rho_{\mathrm{QND}}(Y\otimes Z + Z\otimes Y)] = -2 V_Q \sin(\Delta\phi_{\mathrm{ent}}/2)$ (szeparábilis LOCC-korlát $\le 1$).
+\end{enumerate}
+\end{allitas}
+
+Öt Gate-1 irodalmi benchmark reprodukálása után (BMV~\cite{Bose2017} $\Delta\phi_{\mathrm{ent}}=0{,}3139\;\mathrm{rad}$; Donadi et al.~\cite{Donadi2021} Ge $R_0 \ge 5{,}4\times 10^{-11}\;\mathrm{m}$; Fein et al.~\cite{Fein2019} \texttt{C707\,H260\,F908\,N16\,S53\,Zn4} $28\,188{,}85\;\mathrm{amu}$; Westphal et al.\ $92{,}1\;\mathrm{mg}$; LISA Pathfinder~\cite{Armano2018} $46\;\mathrm{mm}$-es kocka $R_{\mathrm{eq}}=0{,}02854\;\mathrm{m}$, $n_{\mathrm{tm}}=2$ ASD $1{,}74\times 10^{-15}$ és $5{,}2\times 10^{-15}\;\mathrm{m\,s^{-2}\,Hz^{-1/2}}$) három éles kizárás és két túlélő rezsim adódik:
+\begin{itemize}
+  \item \textbf{\texttt{PROVEN NO-GO} \#1 (UV-skála $\ell_* = \sqrt{24\pi}\,\ell_P = 1{,}4034\times 10^{-34}\;\mathrm{m}$ markovi CQ/DP kiolvasás):} $5{,}70\times 10^{70}\times$-esen kizárt a Donadi-féle Ge-melegedéssel, és $5{,}40\times 10^{59}\times$-esen az LPF méréssel szemben ($D_2^{\mathrm{lower,gauss}} = 5{,}21\times 10^{47}$ vs.\ $D_2^{\mathrm{upper,hard}} = 9{,}65\times 10^{-13}\;\mathrm{kg^2\,s\,m^{-3}}$).
+  \item \textbf{\texttt{PROVEN NO-GO} \#2 (Nukleon-skálájú $R_0=0{,}85\;\mathrm{fm}$ CQ-gravitáció):} $D_2^{\mathrm{lower,gauss}} = 2{,}34\times 10^{-9}\;\mathrm{kg^2\,s\,m^{-3}}$ ($2{,}49\times 10^{-8}$ keménygömb), amelyet az LPF $1{,}74\times 10^{-15}$ korlátja $2\,430{,}5\times$-esen ($25\,847{,}3\times$ keménygömb; $5{,}2\times 10^{-15}$-nél $272{,}1\times$-esen) kizár.
+  \item \textbf{\texttt{PROVEN NO-GO} \#3 (Közbülső $K_4$ L\"uders-kollapszus vs.\ terminális POVM):} Az 1.\ tétel POVM nem-projektivitási zajhatárával ($p_{\mathrm{crit}}^{K_4}=1/3$) ellentétben a 4.2.\ alfejezet fizikai $K_4$ SIC-POVM L\"uders-kontrakciója ($q_{\mathrm{loc}}=2/3$, $\vec{r}\mapsto\vec{r}/3$) repülés közben minden $\Delta\phi_{\mathrm{ent}}$-re (még $\pi$-re is) teljesen megszünteti az összefonódást.
+  \item \textbf{Túlélő I.\ vs.\ II.\ rezsim (\texttt{CONDITIONAL}, választás \texttt{OPEN}):} Az \emph{I.\ rezsim} ($R_0\gtrsim 1\;\text{\AA}$ szétkent CQ-gravitáció; $1\;\text{\AA}$-nél $D_2^{\mathrm{lower,gauss}}=2{,}58\times 10^{-23}\;\mathrm{kg^2\,s\,m^{-3}}$, $10{,}57$ nagyságrenddel az LPF-korlát alatt) $C=0$ BMV-összefonódást és sztochasztikus gyorsulászajt jósol. A \emph{II.\ rezsim} (koherens kvantumközvetítő + csak a megfigyelői végponton ható veszteséges kiolvasás, $D_2=0$) spontán zaj nélkül megőrzi a BMV-összefonódást a \ref{tab:c51-hu}.\ táblázat küszöbei alatt ($\Delta\phi=0{,}3139\;\mathrm{rad}$-nál $q_{\mathrm{loc}}<0{,}1272$ szigorúbb a $p_{\mathrm{crit}}^{K_4}=1/3$-nál).
+\end{itemize}
 
 \begin{table}[h]
 \centering
-\caption{A Paper~34 episztemikus főkönyve (\texttt{C38--C39}; \texttt{NATURE\_LEVEL\_CLOSURE = false}).}
+\caption{Egzakt \texttt{C51} BMV-összefonódási küszöbök koherens közvetítő mellett ($D_2=0$, II.\ rezsim) vs.\ közbülső $K_4$ L\"uders-kollapszus ($q_{\mathrm{loc}}=2/3$, mindenütt \texttt{NO-GO}).}
+\label{tab:c51-hu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+BMV fázis $\Delta\phi_{\mathrm{ent}}$ & Tiszta $C$ / $|W|$ & QND $V_Q^{\mathrm{crit}}$ (PPT) & Lokális dep.\ $q_{\mathrm{loc}}^{\mathrm{crit}}$ & Globális Werner $p^{\mathrm{crit}}$ & Közbülső $K_4$ L\"uders ($q_{\mathrm{loc}}=2/3$) \\
+\midrule
+$0{,}3139\;\mathrm{rad}$ (\texttt{BMV 2017}) & $0{,}1563$ / $0{,}3126$ & $>0{,}8558$ & $<0{,}1272$ ($<1/3$) & $<0{,}2382$ & Összefonódás megtörve (\texttt{NO-GO}) \\
+$\pi/2\;\mathrm{rad}$ & $0{,}7071$ / $1{,}4142$ & $>0{,}5176$ & $<0{,}3564$ ($>1/3$) & $<0{,}5858$ & Összefonódás megtörve (\texttt{NO-GO}) \\
+$\pi\;\mathrm{rad}$ (Bell max) & $1{,}0000$ / $2{,}0000$ & $>0{,}4142$ & $<0{,}4226$ ($>1/3$) & $<0{,}6667$ & Összefonódás megtörve (\texttt{NO-GO}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{A veszteséges kiolvasás kozmikus és infravörös tesztjei (\texttt{C52})}
+\label{subsec:c52-hu}
+Annak ellenőrzésére, hogy a ,,veszteséges terminális vegyes kiolvasás'' megjelenhet-e galaktikus, asztrometriai, neutrínó- vagy primordiális kozmológiai skálákon, a \texttt{C52} vizsgálat ({\small\texttt{verify\_\allowbreak c52\_\allowbreak cosmic\_\allowbreak ir\_\allowbreak lossy\_\allowbreak readout\_\allowbreak 4gate.py}}, Gate-4 2.\ körös \texttt{PASS}) négy független csatornát auditál publikált megfigyelési korlátokkal szemben:
+\begin{enumerate}
+  \item \textbf{Galaktikus/IR sztochasztikus $a_0$-diffúzió vs.\ pulzárok (\texttt{PROVEN NO-GO}):} Ornstein--Uhlenbeck gyorsulási zajra ($\langle g(0)g(t)\rangle = a_0^2 e^{-|t|/\tau_c}$, $S_g(0)=4 a_0^2 \tau_c$, $a_0=1{,}20\times 10^{-10}\;\mathrm{m\,s^{-2}}$) a \texttt{SymPy} igazolja, hogy négyzetes időzítési polinóm levonása után ($\tau_c\gg T$) a maradék variancia pontosan $\frac{1}{27720}a_0^2 T^5/\tau_c$. A \texttt{NANOGrav 15-yr} teljes $15$ éves sávintegrált ($3{,}478\times 10^{-7}\;\mathrm{s}$) és négyzetesen levont ($1{,}769\times 10^{-7}\;\mathrm{s}$) GWB-korlátja~\cite{Agazie2023} kizárja a sztochasztikus $a_0$-ot $\tau_c \approx 3{,}60\times 10^7$ / $1{,}39\times 10^8\;\mbox{év}$-ig ($3\,242\times$ túllépés $\tau_c=1\;\mbox{év}$-nél, $2\,667\times$ $\tau_c=15\;\mbox{év}$-nél), míg a hosszú szekuláris tartományt ($\tau_c\ge 16\;\mbox{év}$ $t_H$-ig) a \texttt{PSR J0737-3039} kettős pulzár~\cite{Kramer2021} zárja ki $22{,}5\times$-esen ($2\sigma$; $45{,}0\times$ $1\sigma$), kényszerítve a determinisztikus \texttt{QUMOND--COCA} dinamikát.
+  \item \textbf{Téridő-hab és holografikus nyírási zaj $\ell_*$-nál (\texttt{PROVEN NO-GO}):} A véletlen bolyongás ($\alpha=1/2$) $\ell_*$ mellett \texttt{Perlman et al.}~\cite{Perlman2015} kvazár-diffrakcióját $827\;\mathrm{rad}$-dal (HST) és $6{,}67\times 10^5\;\mathrm{rad}$-dal (Chandra) sérti meg ($\alpha=2/3$ csak $8{,}59\times 10^{-5}\;\mathrm{rad}$), míg a sík Hogan-zaj $322{,}5\times$-esen lépi túl a \texttt{LIGO O3} határát ($\alpha_{\mathrm{VZ}}<9{,}61\times 10^{-6}$, a Michelson- és $45\;\mathrm{Hz}$-es üreg-szűrés figyelembevételével)~\cite{Chou2016}.
+  \item \textbf{Kozmikus neutrínó Lindblad-csatornák (\texttt{NO-GO} $d=5$-re; \texttt{OPEN} $d=8$-ra):} \texttt{SymPy}-ban $\dot\rho_{ii}\equiv 0$ tömegbázison, míg az izotróp $SU(3)$ relaxáció $(1/3:1/3:1/3)$ felé tart. Az \texttt{IceCube 2024} ($n=0$) $6{,}08\times 10^{11}\times$-esen kizárja a $d=5$ ízcsatolást~\cite{IceCube2024}, míg a $W(F_4)$-védett $d=8$ ág $E_{\mathrm{dec}}(1\;\mathrm{Gpc})=1{,}90\times 10^6\;\mathrm{GeV}$ ($1{,}90\;\mathrm{PeV}$, \texttt{OPEN}).
+  \item \textbf{\texttt{Starobinsky} $R^2$ inflációs dekoherencia (\texttt{CONDITIONAL}):} A de Sitter Mukhanov--Sasaki egyenletben~\cite{MartinVennin2018} $p_{\mathrm{crit}}=5$: $p\le 1$ UV-divergens, $p\ge 6$ Planck-tilos ($\Delta P/P_0=7{,}64\times 10^{11}$), míg $p=2$-n a \texttt{Paper 32} RK4-ponton UV-konvergens ($\delta_k=1{,}62\times 10^{57}$, $S_{\mathrm{vN}}=66{,}17$, $\Delta P_\zeta/P_{\zeta,0}=2{,}63\times 10^{-10}\ll 1\%$, $64{,}79$ szabad dekád).
+\end{enumerate}
+
+\subsection{Első elvi mikroszkopikus levezetés a Tau Core egyenleteiből (\texttt{C53})}
+\label{subsec:c53-hu}
+A \texttt{C53} vizsgálat ({\small\texttt{verify\_\allowbreak c53\_\allowbreak k4\_\allowbreak to\_\allowbreak lindblad\_\allowbreak microscopic\_\allowbreak bridge\_\allowbreak 4gate.py}}, Gate-4 Stage-A \texttt{PASS}) levezeti, mit kényszerítenek ki maguk a Tau Core egyenletei (\ref{tab:c52c53-hu}.\ táblázat):
+\begin{enumerate}
+  \item \textbf{Élesítetlen $K_4$ POVM $\to$ GKSL és BMV fázisdiagram (\texttt{PROVEN}):} Az $E_a(\eta)=\frac{1}{4}(I+\eta\,\vec{n}_a\cdot\vec{\sigma})$ kanonikus L\"uders-operátorai egzakt izotróp $q_{\mathrm{loc}}(\eta)=\frac{2}{3}(1-\sqrt{1-\eta^2})$ kontrakciót és $\mathcal{L}_{K_4}[\rho]=\frac{3\Gamma}{16}\sum_a(S_a\rho S_a-\rho)=-\Gamma(\rho-I/2)$ generátort adnak; $s_3(\tilde C)=\eta^2/3>2/9$ pedig $\eta>\eta_{\mathrm{cert}}=\sqrt{2/3}\approx 0{,}8165$-öt követel, amely a $\Delta\phi=0{,}31393\;\mathrm{rad}$ BMV-ponton lehetetlen ($\eta_{\max}=0{,}5875$, \texttt{PROVEN NO-GO}), és csak $\Delta\phi_{\mathrm{overlap}}=0{,}9769\;\mathrm{rad}$ felett nyílik ki.
+  \item \textbf{Változatlan $K_4+$fürdő vs.\ TCL2 Redfield (\texttt{PROVEN\_NUMERIC}):} Az $L=8$-as $H_{K_4}+H_B+H_{\mathrm{int}}$ magon a $K_4$-tisztaság $1{,}0000\to 0{,}9090\to 0{,}7558$-ra esik ($t=0;0{,}5;2{,}0$); az izolált $H_{\mathrm{probe}+B}$ kontroll ($g\in\{0;0{,}05;0{,}15;0{,}35\}$) $<1{,}5\%$-on belül egyezik a Zeno $2g^2 t^2$ görbülettel és $\sim 4\times 10^{-6}$ pontossággal a $\Gamma_{\mathrm{Red}}=4g^2\int_0^t C_B(\tau)\,\mathrm{d}\tau$ TCL2-egyenlettel ($g=0{,}05, t=1{,}0$).
+  \item \textbf{Starobinsky-Weyl és SM-anomália (\texttt{CONDITIONAL}):} A $\Omega=\exp(\phi/(\sqrt{6}M_{\mathrm{Pl}}))$ skálázás klasszikus mértéktér-invarianciát ($\equiv 1$), $-T^\mu{}_\mu/(\sqrt{6}M_{\mathrm{Pl}})$ tömegcsatolást és $p=2q-4$-et bizonyít. A nehéz $K_4$/GUT termikus módusok Boltzmann-kizártak (\texttt{PROVEN NO-GO}, $\log_{10}\approx -1{,}22\times 10^5$ és $-865{,}8$), ezért a zéró szabad paraméteres SM nyomanomália (futó csatolások $H_*$-nál: $\alpha_1=0{,}02374$, $\alpha_2=0{,}02346$, $\alpha_3=0{,}02680$) hajtja a $p=2$ dekoherenciát: $c_{\mathrm{dS}}\in[10^{-4},1]$-re $\delta_k=4{,}37\times 10^{48}$--$4{,}37\times 10^{52}$, $S_{\mathrm{vN}}=56{,}31$--$60{,}91$, és $\Delta P_\zeta/P_{\zeta,0}\le 7{,}12\times 10^{-15}\ll 1\%$ (minimális GR köbös benchmark: $S_{\mathrm{vN}}=57{,}36$).
+  \item \textbf{Euklideszi $W(F_4)$ vs.\ lorentzi $D_4$ diszperzió (\texttt{PROVEN}):} Az euklideszi $D_4$ $S_2^E=12|k_E|^2$ és $S_4^E=12|k_E|^4$ izotróp ($d=8$-nál törik: $12$ vs.\ $18$), míg a Paper~33 lorentzi súlyai $d=6$-ban $C_4^{\mathrm{on}}=\frac{1}{6}(\sum k_i^4+\sum_{i<j}k_i^2 k_j^2)$ szórást keltenek ($E_{\mathrm{QG},2}^{[100]}=\sqrt{6}\,M_*=3{,}44\times 10^{18}\;\mathrm{GeV} > 3{,}4\times 10^6\times$ \texttt{LHAASO}~\cite{LHAASO2024}; \texttt{[100]}--\texttt{[111]} anizotrópia $6\,M_*=8{,}44\times 10^{18}\;\mathrm{GeV}$), és megmagyarázzák a neutrínó-küszöb $1{,}90\;\mathrm{PeV}\leftrightarrow 23{,}3\;\mathrm{MeV}$ ugrását.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\caption{Auditált \texttt{C52--C53} kozmikus/IR csatornák és mikroszkopikus $K_4$/$D_4$/Starobinsky híd (\texttt{NATURE\_LEVEL\_CLOSURE = false}).}
+\label{tab:c52c53-hu}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllr}
+\toprule
+Csatorna / Levezetés & Fő korlát / Képlet & Kvantitatív kimenet & Szint \\
+\midrule
+IR $a_0$ diffúzió (\texttt{C52}) & \texttt{NANOGrav 15-yr} + \texttt{PSR J0737} & Kizárt $\forall\,\tau_c$-re ($\le 1{,}39\times 10^8\;\mbox{év}$; $22{,}5\times$ $2\sigma$) & \texttt{PROVEN NO-GO} \\
+$\ell_*$ hab / $d=5$ $\nu$ (\texttt{C52}) & \texttt{Perlman} / \texttt{LIGO O3} / \texttt{IceCube} & $827\;\mathrm{rad}$ HST, $322{,}5\times$ LIGO, $6{,}08\times 10^{11}\times$ IceCube & \texttt{PROVEN NO-GO} \\
+Élesítetlen $K_4\to$ BMV (\texttt{C53}) & $q_{\mathrm{loc}}(\eta)$, $s_3=\eta^2/3$ & $\eta_{\mathrm{cert}}=0{,}8165$; BMV $\eta_{\max}=0{,}5875$ ($\Delta\phi_{\mathrm{ov}}=0{,}9769$) & \texttt{PROVEN} \\
+$K_4+$fürdő TCL2 (\texttt{C53}) & $L=8$ ED vs.\ $\Gamma_{\mathrm{Red}}=4g^2\int C_B$ & $K_4$ tisztaság $1\to 0{,}7558$; $g=0{,}05$ TCL2 $\sim 4\times 10^{-6}$ & \texttt{PROVEN\_NUMERIC} \\
+SM nyomanomália $p=2$ (\texttt{C53}) & $c_{\mathrm{dS}}\in[10^{-4},1]$, $\alpha_i(H_*)$ & $S_{\mathrm{vN}}=56{,}31\text{--}60{,}91$; $\Delta P/P_0\le 7{,}12\times 10^{-15}\ll 1\%$ & \texttt{CONDITIONAL} \\
+$D_4$ $W(F_4)$ vs.\ lor.\ (\texttt{C53}) & $S_4^E=12|k_E|^4$; $C_4^{\mathrm{on}}\in[\frac{1}{9},\frac{1}{6}]k^4$ & Foton $>3{,}4\times 10^6\times$ LHAASO; $1\;\mathrm{Gpc}$ $\nu$ $1{,}90\;\mathrm{PeV}$ ($d=8$) & \texttt{PROVEN} / \texttt{OPEN} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Episztemikus állítás-főkönyv}
+
+A \ref{tab:ledger-hu}.\ táblázat foglalja össze a \texttt{C38--C39} és \texttt{C51--C53} állítások szigorú episztemikus státuszát ({\small\texttt{NATURE\_\allowbreak LEVEL\_\allowbreak CLOSURE = false}}).
+
+\begin{table}[h]
+\centering
+\caption{A Paper~34 episztemikus főkönyve (\texttt{C38--C39, C51--C53}; \texttt{NATURE\_LEVEL\_CLOSURE = false}).}
 \label{tab:ledger-hu}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
@@ -192,6 +274,11 @@ $D_4$/FCC $\alpha>4$ stabilitás & \texttt{PROVEN} / \texttt{NO-GO} & Szabad-ugr
 Izolált 4-helyes $H_{K_4}$ dekoherencia & \texttt{PROVEN NO-GO} & Egzakt racionális $S_4$ padló $M_P(100)=3/64=0{,}046875$ \\
 3B $H_{K_4}+H_B+H_{\mathrm{int}}$ ($L\le 12$) & \texttt{VERIFIED (ED)} & $O(1/T)$ padló ($T^{-0{,}87}$); $\mathcal{I}_3$ $117{,}8\times$; $\Delta_{\mathrm{Markov}}$ $0{,}29\%$ \\
 Doukas $K_4$ fázis vs.\ rekord & \texttt{PROVEN} & Duális keret hiba $5{,}56\times 10^{-16}$; L\"uders-kontrakció $1/3$ \\
+\texttt{C51} $\ell_*$ és $0{,}85\;\mathrm{fm}$ CQ / $K_4$ L\"uders & \texttt{PROVEN NO-GO} & Kizárt $5{,}70\times 10^{70}\times$ (Ge), $5{,}40\times 10^{59}\times$ / $2\,430{,}5\times$ (LPF); $q_{\mathrm{loc}}=2/3$ töri BMV-t \\
+\texttt{C51} I.\ vs.\ II.\ rezsim (BMV / LPF) & \texttt{CONDITIONAL} / \texttt{OPEN} & $R_0\gtrsim 1\;\text{\AA}$ ($C=0$, $10{,}57$ dekád nyitva) vs.\ $D_2=0$ ($V_Q>0{,}8558$, $q_{\mathrm{loc}}<0{,}1272$) \\
+\texttt{C52} IR $a_0$ / hab / $d=5$ $\nu$ & \texttt{PROVEN NO-GO} & Kizárt $\forall\,\tau_c$ (\texttt{NANOGrav}+\texttt{J0737}), \texttt{Perlman}/\texttt{LIGO O3} ($322{,}5\times$), \texttt{IceCube} ($6{,}08\times 10^{11}\times$) \\
+\texttt{C52--C53} $d=8$ $\nu$ és SM anom. & \texttt{CONDITIONAL} / \texttt{OPEN} & $W(F_4)$ $1\;\mathrm{Gpc}$ $1{,}90\;\mathrm{PeV}$ \texttt{OPEN}; SM $p=2$ $S_{\mathrm{vN}}=56{,}3\text{--}60{,}9$, $\Delta P/P_0\le 7{,}12\times 10^{-15}$ \\
+\texttt{C53} $K_4\to$ GKSL és $D_4$ $W(F_4)$/lor. & \texttt{PROVEN} / \texttt{PROVEN\_NUM.} & $\Delta\phi_{\mathrm{ov}}=0{,}9769\;\mathrm{rad}$; $L=8$ TCL2 $\sim 4\times 10^{-6}$; $E_{\mathrm{QG},2}^{[100]}=3{,}44\times 10^{18}\;\mathrm{GeV}$ \\
 Emergens $3+1$D téridő & \texttt{OPEN} & Nem következik rácstranszportból vagy spektrális dekoherenciából \\
 \bottomrule
 \end{tabular}}
@@ -199,13 +286,33 @@ Emergens $3+1$D téridő & \texttt{OPEN} & Nem következik rácstranszportból v
 
 \section{Összegzés és kód-/adat-elérhetőség}
 
-Kvantitatív, négykapus bírálaton átment hidat állítottunk fel a diszkrét $K_4$/$D_4$ leolvasási és rács-architektúra, valamint négy 2026.\ novemberi kvantumalapozási eredmény között. A véges mintaszámú tetraéderes SIC-POVM protokoll (\texttt{3A}) közvetlenül tesztelhető mai $N=10^4$-es kétqubites kísérletekben, míg a $D_4$/FCC $\alpha>4$ korlát és az $L=4\text{--}12$ spektrális dekoherencia-elemzés (\texttt{3B}) pontos stabilitási és termodinamikai-padló feltételeket rögzít a téridő-emergencia túlzó állítása nélkül. Minden ellenőrző szkript és JSON adatfájl (\texttt{verify\_nov2026\_readout\_causality\_k4\_sicpovm\_audit.py} és \texttt{verify\_paper34\_3a\_finite\_sample\_and\_3b\_scaling\_audit.py}) nyilvánosan elérhető a Tau Core Paper~34 repójában és a Zenodón (\texttt{10.5281/zenodo.24724134}).
+Kvantitatív, négykapus bírálaton átment hidat állítottunk fel a diszkrét $K_4$/$D_4$ leolvasási és rács-architektúra, valamint négy 2026.\ novemberi kvantumalapozási eredmény között. A véges mintaszámú tetraéderes SIC-POVM protokoll (\texttt{3A}) közvetlenül tesztelhető mai $N=10^4$-es kétqubites kísérletekben, míg a $D_4$/FCC $\alpha>4$ korlát és az $L=4\text{--}12$ spektrális dekoherencia-elemzés (\texttt{3B}) pontos stabilitási és termodinamikai-padló feltételeket rögzít a téridő-emergencia túlzó állítása nélkül. A \texttt{C51--C53} eredményekkel együtt mind az öt ellenőrző szkript és JSON adatfájl elérhető a Paper~34 \texttt{scripts/} és \texttt{data/} könyvtárában (\texttt{v1.3.0}; a korábbi \texttt{v1.1.0} változat a Zenodón: \texttt{10.5281/zenodo.24729121}):
+\begin{itemize}
+  \item \texttt{verify\_nov2026\_readout\_causality\_k4\_sicpovm\_audit.py} (\texttt{C38}),
+  \item \texttt{verify\_paper34\_3a\_finite\_sample\_and\_3b\_scaling\_audit.py} (\texttt{C39}),
+  \item \texttt{verify\_c51\_lossy\_readout\_cq\_gravity\_bmv\_4gate.py} (\texttt{C51}),
+  \item \texttt{verify\_c52\_cosmic\_ir\_lossy\_readout\_4gate.py} (\texttt{C52}),
+  \item \texttt{verify\_c53\_k4\_to\_lindblad\_microscopic\_bridge\_4gate.py} (\texttt{C53}).
+\end{itemize}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{25}
 \bibitem{Rout2026} S.~Rout, P.~Horodecki, and S.~S.~Bhattacharya, \emph{Robust Certification of Non-projective Qubit Measurements without Inputs}, \texttt{arXiv:2611.33559} (2026).
 \bibitem{LiLemm2026} H.~Li and M.~Lemm, \emph{Emergent Causality of Macroscopic Transport and Equilibration in Long-Range Quantum Systems}, \texttt{arXiv:2611.27650} (2026).
 \bibitem{Gu2026} J.~Gu, \emph{Decoherent Histories from Local Spectral Dephasing in Quantum Many-Body Systems}, \texttt{arXiv:2611.33888} (2026).
 \bibitem{Doukas2026} J.~Doukas, \emph{Phase Information and Measurement in the Stochastic--Quantum Correspondence}, \texttt{arXiv:2611.32578} (2026).
+\bibitem{Bose2017} S.~Bose \emph{et al.}, \emph{Spin Entanglement Witness for Quantum Gravity}, Phys.\ Rev.\ Lett.\ \textbf{119}, 240401 (2017).
+\bibitem{Marletto2017} C.~Marletto and V.~Vedral, \emph{Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity}, Phys.\ Rev.\ Lett.\ \textbf{119}, 240402 (2017).
+\bibitem{Oppenheim2023} J.~Oppenheim, \emph{A Postquantum Theory of Classical Gravity?}, Phys.\ Rev.\ X \textbf{13}, 041040 (2023); J.~Oppenheim, C.~Sparaciari, B.~\v{S}oda, and Z.~Weller-Davies, \emph{Nat.\ Commun.} \textbf{14}, 7910 (2023).
+\bibitem{Donadi2021} S.~Donadi \emph{et al.}, \emph{Underground test of gravity-related wave function collapse}, Nat.\ Phys.\ \textbf{17}, 74 (2021).
+\bibitem{Fein2019} Y.~Y.~Fein \emph{et al.}, \emph{Quantum superposition of molecules beyond 25 kDa}, Nat.\ Phys.\ \textbf{15}, 1242 (2019).
+\bibitem{Armano2018} M.~Armano \emph{et al.} (LISA Pathfinder Collaboration), \emph{Beyond the Required LISA Free-Fall Performance: New LISA Pathfinder Results down to $20\;\mu\mathrm{Hz}$}, Phys.\ Rev.\ Lett.\ \textbf{120}, 061101 (2018).
+\bibitem{Agazie2023} G.~Agazie \emph{et al.} (NANOGrav Collaboration), \emph{The NANOGrav 15 yr Data Set: Evidence for a Gravitational-Wave Background}, Astrophys.\ J.\ Lett.\ \textbf{951}, L8 (2023).
+\bibitem{Kramer2021} M.~Kramer \emph{et al.}, \emph{Strong-Field Gravity Tests with the Double Pulsar}, Phys.\ Rev.\ X \textbf{11}, 041050 (2021).
+\bibitem{Perlman2015} E.~S.~Perlman \emph{et al.}, \emph{New Constraints on Quantum Gravity from X-Ray and Gamma-Ray Observations}, Astrophys.\ J.\ \textbf{805}, 10 (2015).
+\bibitem{Chou2016} A.~S.~Chou \emph{et al.} (Holometer Collaboration), \emph{First Measurements of High Frequency Cross-Spectra from a Pair of Large Michelson Interferometers}, Phys.\ Rev.\ Lett.\ \textbf{117}, 111102 (2016).
+\bibitem{IceCube2024} R.~Abbasi \emph{et al.} (IceCube Collaboration), \emph{Search for decoherence from quantum gravity with atmospheric neutrinos}, Nat.\ Phys.\ \textbf{20}, 913 (2024).
+\bibitem{MartinVennin2018} J.~Martin and V.~Vennin, \emph{Observational constraints on quantum decoherence during inflation}, JCAP \textbf{05}, 063 (2018).
+\bibitem{LHAASO2024} Z.~Cao \emph{et al.} (LHAASO Collaboration), \emph{Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A}, Phys.\ Rev.\ Lett.\ \textbf{133}, 071501 (2024).
 \bibitem{TauCorePapers} Olcsák~J., Tau Core Kutatási Program: \emph{Paper~17 (Readout Covariance)}, \emph{Paper~22 (Finite $K_4$ Algebra \& Uhlmann--Petz Readout, Zenodo 10.5281/zenodo.24634012)}, \emph{Paper~33 ($D_4$ 24-Cell Null-Cone Bridge, Zenodo 10.5281/zenodo.24633955)} és \emph{TD-II (Body--Readout Companion)} (2026).
 \end{thebibliography}
 

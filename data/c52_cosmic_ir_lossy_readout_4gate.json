@@ -1,0 +1,250 @@
+{
+  "gate1_literature_benchmarks": {
+    "holometer_2016_and_ligo_o3": {
+      "L_holo_m": 39.2,
+      "asd_x_hogan_2sqrtpi_lp_m_rthz": 1.0270361227313728e-20,
+      "asd_x_hogan_lp_m_rthz": 1.2871988921529268e-20,
+      "f_holo_Hz": 3823883.3928571427,
+      "flat_hogan_strain_asd_lp": 3.283670643247262e-22,
+      "holo_single_bin_floor_m_rthz": 2.1e-20,
+      "ligo_o3_strain_asd_100Hz": 3e-24
+    },
+    "icecube_natphys2024": {
+      "d_earth_m": 12742000.0,
+      "dimensionless_damping_n0": 0.07555043904505102,
+      "gamma0_n0_90cl_ev": 1.17e-15
+    },
+    "perlman_2015": {
+      "alpha_min_chandra_lp": 0.5888304423727161,
+      "alpha_min_fermi_1GeV_formal_lp": 0.6833707630150132,
+      "alpha_min_tev_formal_lp": 0.7331378194675126,
+      "dphi_hst_holo_lp": 2.5196098896809048e-08,
+      "dphi_hst_rw_lp": 280.63386692129916
+    },
+    "planck2018_starobinsky": {
+      "H_star_GeV": 15759138021571.668,
+      "H_star_over_MPl": 6.471065665278893e-06,
+      "H_star_over_Mtau_star": 1.120821451137754e-05,
+      "P_zeta0_tau_slowroll": 2.0451328003260436e-09,
+      "note": "Paper 32 exact RK4 trajectory with NLO Stewart-Lyth boost (+2.74%) matches A_s=2.1011e-9"
+    },
+    "pulsar_and_pta": {
+      "double_pulsar_a_1sig_m_s2": 2.6675684791926365e-12,
+      "double_pulsar_a_2sig_m_s2": 5.335136958385273e-12,
+      "nanograv15_1yr_accel_equiv_m_s2": 8.270794276714783e-14,
+      "nanograv15_A_gwb": 2.4e-15,
+      "nanograv15_SR_fyr_s2_Hz": 1.5284575912341528e-09,
+      "nanograv15_T_s": 473364000.0,
+      "nanograv15_sigma_t_15yr_band_s": 3.477662552371787e-07,
+      "nanograv15_sigma_t_15yr_quad_s": 1.7693021575530475e-07
+    }
+  },
+  "gate2_sympy_derivations": {
+    "dS_bunch_davies_det": "1/4 identically",
+    "dS_det_Sigma_derivative": "d/deta(det Sigma) == 2*gamma_k(eta)*Sigma_vv(eta)",
+    "dS_frac_power_kernel_lead": "2*eta_p**4*k**3/9",
+    "dS_superhorizon_Gk": "(eta**3 - eta_p**3)/(3*eta*eta_p)",
+    "neutrino_mass_dephasing_diag_rate": "0 identically",
+    "neutrino_su3_isotropic_relaxation": "D_iso(rho) = -gamma_nu*(rho - I_3/3)",
+    "ou_long_limit": "T**4*sig2/4",
+    "ou_quad_sub_residual_coeff_exact": "1/27720",
+    "ou_quad_sub_residual_coeff_float": 3.6075036075036075e-05,
+    "ou_short_limit": "2*sig2*tau_c*T^3/3 (matches S_g=4*sig2*tau_c)",
+    "wiener_var_dv_white": "S_g*T/2",
+    "wiener_var_dx_white": "S_g*T**3/6"
+  },
+  "gate3_limits_and_cosmic_confrontation": {
+    "cosmic_neutrino_lindblad": {
+      "d5_conservative_excess_vs_icecube_n0": 607880361821.3071,
+      "d5_earth_damping": 45925628222.464226,
+      "d5_gamma_1TeV_eV": 0.0007112200233309295,
+      "d6_1TeV_earth_damping": 3.26632263758686e-05,
+      "w_f4_protected_d8_100PeV_1Gpc_damping": 400110524.6736032,
+      "w_f4_protected_d8_1TeV_earth_damping": 1.652216788938458e-35,
+      "w_f4_protected_d8_E_dec_1Gpc_GeV": 1903548.7557880857
+    },
+    "ir_stochastic_a0_vs_pulsars": {
+      "double_pulsar_secular_a0_1sig_excess": 44.984787058332266,
+      "double_pulsar_secular_a0_2sig_excess": 22.492393529166133,
+      "lpf_excess_if_a0_1yr_ou_zero_freq": 6.003824019024969e+17,
+      "lpf_excess_if_a0_tH_ou_zero_freq": 8.709929415642298e+27,
+      "nanograv15_band_crossover_tau_c_yr": 35993588.41307968,
+      "nanograv15_quad_crossover_tau_c_yr": 139058009.87756026,
+      "ou_quadratic_subtracted_scan": {
+        "tau_100Myr": {
+          "excess_vs_ng15_15yr_band": 0.5999465177025805,
+          "excess_vs_ng15_15yr_quad": 1.179228504940975,
+          "sigma_t_quad_sub_rms_s": 2.0864115380401216e-07,
+          "tau_c_s": 3155760000000000.0
+        },
+        "tau_15yr": {
+          "excess_vs_ng15_15yr_band": 1356.8246189523327,
+          "excess_vs_ng15_15yr_quad": 2666.914832677569,
+          "sigma_t_quad_sub_rms_s": 0.0004718578167466647,
+          "tau_c_s": 473364000.0
+        },
+        "tau_1Myr": {
+          "excess_vs_ng15_15yr_band": 5.999452926885464,
+          "excess_vs_ng15_15yr_quad": 11.792260971072343,
+          "sigma_t_quad_sub_rms_s": 2.0864072778546894e-06,
+          "tau_c_s": 31557600000000.0
+        },
+        "tau_1day": {
+          "excess_vs_ng15_15yr_band": 98.15714112736111,
+          "excess_vs_ng15_15yr_quad": 192.93336216725984,
+          "sigma_t_quad_sub_rms_s": 3.4135741394649636e-05,
+          "tau_c_s": 86400.0
+        },
+        "tau_1kyr": {
+          "excess_vs_ng15_15yr_band": 189.3290757244957,
+          "excess_vs_ng15_15yr_quad": 372.1369094088725,
+          "sigma_t_quad_sub_rms_s": 6.584226367222411e-05,
+          "tau_c_s": 31557600000.0
+        },
+        "tau_1s": {
+          "excess_vs_ng15_15yr_band": 0.33393796777108314,
+          "excess_vs_ng15_15yr_quad": 0.6563737914267556,
+          "sigma_t_quad_sub_rms_s": 1.1613235653326326e-07,
+          "tau_c_s": 0.9999999999999999
+        },
+        "tau_1yr": {
+          "excess_vs_ng15_15yr_band": 1649.2270485604754,
+          "excess_vs_ng15_15yr_quad": 3241.648195958553,
+          "sigma_t_quad_sub_rms_s": 0.0005735455147137412,
+          "tau_c_s": 31557600.0
+        },
+        "tau_tH_13p8Gyr": {
+          "excess_vs_ng15_15yr_band": 0.04981030545295585,
+          "excess_vs_ng15_15yr_quad": 0.09790494701906291,
+          "sigma_t_quad_sub_rms_s": 1.732234339959448e-08,
+          "tau_c_s": 4.5781566490969837e+17
+        }
+      }
+    },
+    "primordial_starobinsky_decoherence": {
+      "gamma_tau_natural_H_over_Mstar_sq": 1.2562407253305406e-10,
+      "model_dependence_caveat": "gamma_eff/k^2 = (H_*/M_*)^2 at p=2 assumes a non-derivative (shift-symmetry-breaking) d=6 Lindblad interaction with ell_E ~ H_*^-1; derivative couplings add (k/aH)^2 (shifting p=2->0), and W(F_4) d=8 couplings enter at (H_*/M_*)^4.",
+      "p2_allowed_window_decades": 64.7883333400238,
+      "p2_gamma_max_planck_1pct": 0.004774745887304955,
+      "p2_gamma_min_decoherence": 7.773505734790315e-68,
+      "p_scan": {
+        "p_0": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 0.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 9.674805019334507e-12,
+          "superhorizon_only_S_vN": 15.30736689001804,
+          "superhorizon_only_delta_k": 10697467435988.645,
+          "uv_regulated_Delta_P_over_P0": 2.241632146758716e-05,
+          "uv_regulated_S_vN": 15.30736689001804,
+          "uv_regulated_delta_k": 10697467435988.645,
+          "uv_status": "UV_DIVERGENT_SUBHORIZON"
+        },
+        "p_1": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 1.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 1.2213174606502762e-11,
+          "superhorizon_only_S_vN": 40.66702379973807,
+          "superhorizon_only_delta_k": 1.1386731782032386e+35,
+          "uv_regulated_Delta_P_over_P0": 2.9313345760748454e-09,
+          "uv_regulated_S_vN": 40.66702379973807,
+          "uv_regulated_delta_k": 1.1386731782032386e+35,
+          "uv_status": "UV_DIVERGENT_SUBHORIZON"
+        },
+        "p_2": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 2.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 1.6509997570031368e-11,
+          "superhorizon_only_S_vN": 66.17052174568398,
+          "superhorizon_only_delta_k": 1.6160542851447794e+57,
+          "uv_regulated_Delta_P_over_P0": 2.631010644295481e-10,
+          "uv_regulated_S_vN": 66.17052174568398,
+          "uv_regulated_delta_k": 1.6160542851447794e+57,
+          "uv_status": "UV_CONVERGENT"
+        },
+        "p_3": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 3.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 2.5279022453922757e-11,
+          "superhorizon_only_S_vN": 91.7329112094581,
+          "superhorizon_only_delta_k": 2.5802710034303145e+79,
+          "uv_regulated_Delta_P_over_P0": 1.256242787978942e-10,
+          "uv_regulated_S_vN": 91.7329112094581,
+          "uv_regulated_delta_k": 2.5802710034303145e+79,
+          "uv_status": "UV_CONVERGENT"
+        },
+        "p_4": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 4.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 5.2295732647658375e-11,
+          "superhorizon_only_S_vN": 117.32756993380099,
+          "superhorizon_only_delta_k": 4.394438817123817e+101,
+          "uv_regulated_Delta_P_over_P0": 1.0524289735182166e-10,
+          "uv_regulated_S_vN": 117.32756993380099,
+          "uv_regulated_delta_k": 4.394438817123817e+101,
+          "uv_status": "UV_CONVERGENT"
+        },
+        "p_5": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 5.0,
+          "planck_safe_uv_reg_dp_lt_0p01": true,
+          "superhorizon_only_Delta_P_over_P0": 2.8372396123907544e-09,
+          "superhorizon_only_S_vN": 142.942639655404,
+          "superhorizon_only_delta_k": 7.795972339957879e+123,
+          "uv_regulated_Delta_P_over_P0": 2.869371389578031e-09,
+          "uv_regulated_S_vN": 142.942639655404,
+          "uv_regulated_delta_k": 7.795972339957879e+123,
+          "uv_status": "UV_CONVERGENT"
+        },
+        "p_6": {
+          "decohered_delta_gt_1": true,
+          "gamma_eff_over_k2": 1.2562407253305406e-10,
+          "p": 6.0,
+          "planck_safe_uv_reg_dp_lt_0p01": false,
+          "superhorizon_only_Delta_P_over_P0": 764104814932.9479,
+          "superhorizon_only_S_vN": 168.5717948154904,
+          "superhorizon_only_delta_k": 1.4225633424214521e+146,
+          "uv_regulated_Delta_P_over_P0": 764104814932.9479,
+          "uv_regulated_S_vN": 168.5717948154904,
+          "uv_regulated_delta_k": 1.4225633424214521e+146,
+          "uv_status": "UV_CONVERGENT"
+        }
+      },
+      "x_uv_Mstar_over_Hstar": 89220.27669838874
+    },
+    "spacetime_foam_and_holographic_tau_ell_star": {
+      "alpha_min_chandra_ell_star": 0.5981446245125531,
+      "alpha_vz_max_ligo_o3": 9.612642073297886e-06,
+      "asd_x_hogan_ell_star_m_rthz": 3.7930270152606036e-20,
+      "dphi_chandra_holo_ell_star": 8.585270912649746e-05,
+      "dphi_chandra_rw_ell_star": 666981.8573693363,
+      "dphi_hst_rw_ell_star": 826.9521090475532,
+      "flat_hogan_strain_asd_ell_star": 9.676089324644395e-22,
+      "ligo_o3_excess_factor_ell_star": 322.53631082147984,
+      "tau_boost_factor_rw": 2.9467295523510826
+    }
+  },
+  "nature_level_closure": false,
+  "status": "PASS",
+  "tau_core_scales": {
+    "H0_SI": 2.1842852410855023e-18,
+    "H_star_GeV": 15759138021571.668,
+    "M_Pl_reduced_GeV": 2.4353234593382036e+18,
+    "M_inf_GeV": 31959195314463.125,
+    "M_tau_star_GeV": 1.4060346548127227e+18,
+    "N_star": 51.412461,
+    "a0_D1_m_s2": 1.2e-10,
+    "ell_Planck_m": 1.61625502392855e-35,
+    "ell_tau_star_m": 1.4034289956009619e-34
+  }
+}
